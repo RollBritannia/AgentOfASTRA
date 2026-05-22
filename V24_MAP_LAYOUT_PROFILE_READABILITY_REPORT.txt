@@ -1,0 +1,12 @@
+ASTRA v24 map layout/profile readability update
+
+Changes:
+- Reverted overview clickable zone boxes to use the exact hotspot percentages from data/map-config.js, removing the v19 transformed-overlay method that made them drift.
+- Increased the map header space and allowed the planet overview summary to wrap to a second line instead of being clipped.
+- Widened the signal intel box to the full terminal width and adjusted map intel text sizing/spacing so coordinate text is less likely to split badly.
+- Planet Overview thumbnail label now displays as two lines: PLANET / OVERVIEW.
+- Profile panel text sizes and letter spacing increased for better readability.
+- JavaScript syntax checked with node --check.
+
+Reminder:
+- The Stargaze font still needs to be placed manually at assets/fonts/stargaze-stencil.otf after unzipping, because the font file itself is not bundled.

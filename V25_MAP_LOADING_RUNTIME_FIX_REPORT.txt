@@ -1,0 +1,12 @@
+ASTRA v25 map loading runtime fix
+
+Cause:
+- v24 added escapeHtml() inside the map thumbnail renderer.
+- This app did not have an escapeHtml() function, so opening the map threw a runtime error.
+- The loading overlay stayed visible because the map render failed before the page could reveal.
+
+Fix:
+- Replaced escapeHtml() with the existing escapeAttr() helper.
+- Kept the v24 map layout/profile readability changes.
+- Bumped the asset/cache version so browsers load the fixed app.js.
+- Ran node --check app.js successfully before exporting.

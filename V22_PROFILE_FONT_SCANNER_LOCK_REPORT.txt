@@ -1,0 +1,10 @@
+ASTRA v22 profile/font/scanner lock update
+
+Fixes included:
+- Agent Profile now uses the global header config for the Roll Britannia logo and UI back button, matching the other screens.
+- Agent Profile panel made narrower, slightly smaller, and moved down.
+- Restored ASTRA-first font stack across generated UI text, while leaving the active email body in a normal readable font.
+- Tightened the custom scanner so it no longer accepts broad colour/fingerprint matches as easily.
+- Custom visual detection now requires a stronger fingerprint score, a larger score margin, four repeated frames, and a local high-contrast marker-detail gate.
+
+Note: no font file is bundled in this ZIP; CSS is set to use ASTRA/Astra first if available to the browser/app environment.
