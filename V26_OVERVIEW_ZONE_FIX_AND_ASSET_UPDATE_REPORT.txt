@@ -1,0 +1,10 @@
+ASTRA v26 overview zone fix and updated overview asset
+
+Fixes:
+- Removed the map-zone-hotspot centering transform that was shifting overview clickable boxes up and left.
+- Hotspot rectangles now use the JSON x/y values as top-left coordinates, matching the editor logic.
+- Replaced assets/map-builder/overview-overlay.png with the newly supplied overview overlay image.
+- Rebuilt assets/map-overview.webp from the same supplied image.
+- Rebuilt assets/map-thumb-overview.webp from the same supplied image.
+- Bundled the supplied Stargaze font at assets/fonts/stargaze-stencil.otf when available.
+- Bumped cache version so browsers fetch the updated CSS/JS/assets.

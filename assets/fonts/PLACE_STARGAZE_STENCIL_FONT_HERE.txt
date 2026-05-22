@@ -1,0 +1,8 @@
+Place the supplied Stargaze Stencil font file in this folder and name it exactly:
+
+stargaze-stencil.otf
+
+The app CSS now loads:
+assets/fonts/stargaze-stencil.otf
+
+Do not leave this text file as a replacement for the font; it is only an instruction note.

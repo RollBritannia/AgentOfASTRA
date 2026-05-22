@@ -1,0 +1,15 @@
+ASTRA v23 Stargaze font loader fix
+
+Cause of the issue:
+- The app was referencing ASTRA/Stargaze by name, but no real @font-face source was loaded in the deployed files.
+- CSS fallbacks were therefore being used instead of the supplied Stargaze Stencil font.
+
+Fix included:
+- Added @font-face declarations for 'Stargaze Stencil' and 'ASTRA'.
+- Forced generated UI text, scanner text, loading text, map text, profile text, buttons and inputs to use the ASTRA font stack.
+- Left active email body text as a normal readable font.
+- Added assets/fonts/PLACE_STARGAZE_STENCIL_FONT_HERE.txt explaining where the supplied font must be placed.
+
+Required manual file placement:
+- Put the supplied font file into assets/fonts/ and name it stargaze-stencil.otf.
+- The font file itself is not bundled here.

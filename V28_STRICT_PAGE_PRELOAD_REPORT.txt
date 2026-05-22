@@ -1,0 +1,13 @@
+ASTRA v28 strict page preload under LOADING
+
+Requested behaviour:
+- Each page should fully load before displaying under the LOADING display.
+- The only assets allowed to show immediately are the background UI, the background UI back button, and the Roll Britannia logo.
+
+Changes made:
+- Critical UI layers are now limited to assets/background-ui.webp, assets/background-ui-back-button.webp, and assets/rb-logo.webp.
+- Scanner UI, Data Log UI, Mail UI, map terminal, space video, profile panel, dynamic page text, map images, inbox list, etc. remain hidden while LOADING is active.
+- revealWhenCriticalUiLoaded now waits for page images, non-camera video layers, and document fonts before revealing the page.
+- The scanner camera feed is not waited on because it requires permission and starts separately.
+- Failsafe maximum wait is 9 seconds to prevent permanent lock if an asset errors.
+- Cache version bumped to force GitHub/browser refresh.

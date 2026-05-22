@@ -1,0 +1,11 @@
+ASTRA v29 camera feed / space background fix
+
+Requested behaviour:
+- On the scanner/camera display, once the camera is visible, the stars/space background MOV must not play over the top of the camera feed.
+
+Changes made:
+- The space-background-layer is no longer added on the anomalyDetail camera/scanner page.
+- The Camera Scanner placeholder is forced to full opacity instead of using the old 0.45 placeholder opacity.
+- The camera video is forced to fill its scanner box using object-fit: cover.
+- Added CSS safeguards to hide any space-background-layer on the anomalyDetail page and make #scannerVideo fully opaque.
+- Cache version bumped.

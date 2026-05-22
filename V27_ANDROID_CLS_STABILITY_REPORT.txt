@@ -1,0 +1,17 @@
+ASTRA v27 Android viewport / CLS stability fix
+
+Cause of the Android jumpiness:
+- Android Chrome/in-app browsers change visualViewport height while the browser top/bottom bars animate.
+- The app was recalculating the scale and centre position of the full 1080x1920 stage on those viewport changes.
+- That made the whole ASTRA UI jump/shift, especially while images/video/background layers were loading.
+
+Fix:
+- scaleStage now locks a stable app height and ignores normal toolbar/address-bar viewport wobble.
+- The height only resets on a real orientation/width change or a very large viewport change.
+- Removed interactive-widget=overlays-content from the viewport meta tag because it can increase visualViewport resize churn.
+- Added CSS containment and stronger fixed viewport rules to reduce layout recalculation/CLS.
+- Kept the v26 overview zone fix, new overview assets, and bundled Stargaze font.
+
+Note:
+- If testing in GitHub Pages inside an Android browser tab, the browser chrome will still take physical screen space.
+- For the cleanest full-screen result, use Add to Home Screen/PWA mode once the page is stable.
