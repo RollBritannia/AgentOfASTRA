@@ -1,0 +1,623 @@
+ASTRA build notes consolidated in v45.
+All previous scattered .txt report/readme files were condensed into this single file.
+
+===== MAP_CONFIG_UPDATE_REPORT.txt =====
+Map configuration updated from uploaded Pasted text.txt. Only data/map-config.js was replaced. Main app code, scanner code, assets, and public/working folder structure were otherwise left unchanged.
+
+===== MAP_UI_LOADER_UPDATE_REPORT.txt =====
+ASTRA v7 map UI + loading update
+
+Changes included:
+- Map overview clickable zone boxes are visible, softer, and editable in map-editor.html.
+- Map text now uses the shared ASTRA-style font stack in the app CSS.
+- Map title, kicker, summary, default intel heading/body, pin text and zone box labels are editable through data/map-config.js.
+- Pins now use softer fading light pulses instead of hard blinking outlines.
+- Page navigation now shows a lightweight RECEIVING ASTRA DATA loading screen until page assets are ready.
+- App assets are preloaded on boot to reduce first-open blank UI loading.
+- Back button layers have a stronger blue glow/backlight.
+- QR folders and printable scan targets are still not included in the public deploy version.
+
+===== README.txt =====
+ASTRA Field Terminal
+
+Open index.html to test locally. For live camera QR scanning, host the folder on HTTPS such as GitHub Pages or Netlify.
+
+EDITING TEXT
+All app wording is now in one editable file:
+
+  data/content.js
+
+Edit that file to change mission brief copy, inbox emails, anomaly names, anomaly info lines, scanner text, popup text, and profile labels. Upload the changed file to GitHub and the app will use the updated wording automatically.
+
+For testing without camera, add ?test=1 to the URL to reveal the SIMULATE SCAN button.
+
+Old QR-code printing assets are not included in this build. Use the private printable anomaly scan targets separately if needed.
+
+
+Update: Pop-up alerts now appear centred over the full UI. The Home inbox button shows a blinking green unread-message dot only when unread mail exists.
+
+
+Update: Agent Profile inputs and checkboxes have been moved above all panel elements and made directly tappable/editable on mobile. The Save Profile button now closes the profile immediately and then shows the saved confirmation over the Home UI.
+
+Update: The six original static anomaly images have been replaced with animated WebP anomaly loops:
+- Cyan Trackway Impression
+- Magenta Fungal Bloom
+- Lime Gas Vent
+- Orange Geode Core
+- Purple Liquid Basin
+- Gold Sap Stump
+
+Each anomaly now has its own scanner/data-log wording and its own UI glow colour. The app uses a new local storage key for this build so old test progress from the previous anomaly set will not corrupt the new scan order.
+
+2026-05-20 FIX PASS
+- Fixed mobile viewport sizing so the terminal uses the visible browser viewport rather than screen.height, which was pushing the UI down inside mobile browser chrome.
+- Added a UI-first loading guard: page text/icons/dynamic content stay hidden until the core UI frame for that page has loaded.
+- Removed extra CSS animation from anomaly images. Animated anomaly WebP loops now provide their own motion without added grow/shrink/pulse/bob effects.
+- Removed visible colour-name anomaly labels and replaced them with subject-based anomaly names.
+
+2026-05-20 PULSE/CROP FIX PASS
+- Hard-locked anomaly media elements so the app does not add pulse, bob, glow-cycle, transition, or scale animations.
+- Added scanner specimen padding so revealed anomalies display smaller and remain fully visible inside the frame.
+- Removed legacy anomaly pulse classes from rendered scanner/data-log/home anomaly media.
+- Rebuilt the animated anomaly WebP loops so the first-frame scale pop is removed, preventing the TRACKWAY-style small-to-large pulse when the animation loops.
+- Added cache-busting query strings to CSS/JS links so deployed pages are less likely to keep stale animation rules.
+
+2026-05-22 MAP TAB
+- Replaced the map placeholder with an ASTRA cartography screen.
+- Added generated map assets in assets/map-overview.webp and assets/map-zone-2.webp, assets/map-zone-3.webp, assets/map-zone-3a.webp, assets/map-zone-4.webp, plus thumbnail versions.
+- The overview is a raster ASTRA scan built from the actual UKGE mini-map crop and highlights Zone 2, Zone 3, Zone 3A, and Zone 4.
+- Map pins and ASTRA coordinate text are defined in app.js under ASTRA_MAP_ZONES so final stand references can be adjusted in one place.
+
+
+V7 MAP UI / LOADING UPDATE
+- Map overview zone boxes are now visible soft-glow clickable boxes.
+- Map text uses the shared ASTRA-style font stack.
+- Map wording and box labels are now editable in data/map-config.js.
+- The working ZIP includes map-editor.html for editing pins, boxes and text without changing app code.
+- The public ZIP excludes map-editor.html, private QR folders and printable scan target images.
+- Page transitions use a lightweight RECEIVING ASTRA DATA loading screen while UI assets are loading.
+- Back buttons now have a stronger blue glow.
+
+===== V14_MAP_PIN_COORDINATE_LOCK_REPORT.txt =====
+ASTRA v14 map pin coordinate lock
+
+Problem fixed:
+- The editor preview used a 360x220 map canvas, but the live app placed pins and layers directly on the taller app UI map frame.
+- This could make pins appear to move away from the locations set in the editor.
+
+Fix:
+- Added a centred .map-coordinate-stage inside the app map frame.
+- Pins, zone boxes, and map layers now all render inside that same 360x220 coordinate stage.
+- Updated the editor screen preview mini map to use the same coordinate stage.
+- Bumped ASTRA_ASSET_VERSION and all index cache-busting query strings to avoid browser/GitHub cache mixing old and new files.
+
+===== V15_BACK_BUTTON_AND_LOGO_SWAP_REPORT.txt =====
+ASTRA v15 update
+
+Changes:
+- Replaced assets/background-ui-back-button.webp with the newly supplied back button asset.
+- Swapped the on-screen positions of the Roll Britannia logo and the back button on pages where both are present: scanner, dataLog, anomalyDetail, and map.
+- Updated both data/layout.json and the embedded layout in app.js.
+- Updated the map editor preview so it matches the swapped UI positions.
+
+New positions used:
+- Back button: x=825, y=45, width=200, height=80
+- RB logo: x=45, y=45, width=200, height=80
+
+===== V16_GLOBAL_HEADER_POSITION_REPORT.txt =====
+ASTRA v16 global header position system
+
+Added data/header-config.js containing global positions for:
+- Roll Britannia logo
+- Background UI back button
+
+App.js now applies those coordinates to every layout layer using assets/rb-logo.webp or assets/background-ui-back-button.webp.
+The working build includes header-position-editor.html for dragging/resizing these two assets on a home-screen-style preview.
+Exported header-config.js can be uploaded alone to update the public app without rebuilding.
+
+===== V17_HEADER_POSITION_UPDATE_REPORT.txt =====
+ASTRA v17 header position update
+
+Updated data/header-config.js with the supplied coordinates:
+- Roll Britannia logo: x=55, y=45, width=200, height=80
+- UI back button: x=767, y=37, width=290, height=97
+
+The app applies this global config to every screen where these assets appear.
+
+===== V18_RED_MAP_PINS_REPORT.txt =====
+ASTRA v18 map pin visual update
+
+Changed the map-screen anomaly pins to a red blinking core with a soft blue outer fade/halo.
+Updated styles.css with final override rules for .map-pin and .map-pin::after.
+Bumped asset/cache version so the new CSS loads cleanly.
+
+===== V19_OVERVIEW_ZONE_HOTSPOT_LOCK_REPORT.txt =====
+ASTRA v19 overview zone hotspot alignment fix
+
+Problem addressed:
+- The clickable zone boxes on the planet overview could visually drift away from the represented overview map section.
+
+Fix:
+- Overview zone hotspot boxes now render inside a transform layer anchored to the overview coloured map overlay.
+- This means the clickable boxes follow the same x/y/width/height/rotation as the visible overview map overlay.
+- The existing hotspot values from data/map-config.js are still used as the source positions.
+- Cache version was bumped so GitHub/browser should load the updated JS/CSS.
+
+===== V20_MAP_PIN_INTEL_COPY_REPORT.txt =====
+ASTRA v20 map pin intel copy update
+
+Changed the text shown when a user taps a map pin.
+
+Before anomaly scan:
+- Title: UNKNOWN ANOMALY
+- Body: UNKNOWN ANOMALY LOCATED AT THESE COORDINATES, followed by the configured coordinates/location text.
+
+After anomaly scan:
+- Title: ANOMALY DISCOVERED
+- Body: anomaly name, coordinates/location text, and SEE DATA LOG FOR MORE DETAILS.
+
+Removed the previous CLASSIFICATION LOCKED UNTIL SCAN wording from map pin intel.
+Bumped the asset/cache version so the updated text logic loads cleanly.
+
+===== V21_BLACK_SCREEN_FIX_REPORT.txt =====
+ASTRA v21 black screen fix
+
+Cause:
+- v20 introduced a JavaScript syntax error in app.js.
+- The join newline string was written across two literal lines inside single quotes, causing the whole app script to fail and display a black screen.
+
+Fix:
+- Corrected the newline join string to use an escaped newline.
+- Ran node --check app.js successfully.
+- Kept the v20 map pin intel text changes.
+
+===== V22_PROFILE_FONT_SCANNER_LOCK_REPORT.txt =====
+ASTRA v22 profile/font/scanner lock update
+
+Fixes included:
+- Agent Profile now uses the global header config for the Roll Britannia logo and UI back button, matching the other screens.
+- Agent Profile panel made narrower, slightly smaller, and moved down.
+- Restored ASTRA-first font stack across generated UI text, while leaving the active email body in a normal readable font.
+- Tightened the custom scanner so it no longer accepts broad colour/fingerprint matches as easily.
+- Custom visual detection now requires a stronger fingerprint score, a larger score margin, four repeated frames, and a local high-contrast marker-detail gate.
+
+Note: no font file is bundled in this ZIP; CSS is set to use ASTRA/Astra first if available to the browser/app environment.
+
+===== V23_STARGAZE_FONT_LOADER_REPORT.txt =====
+ASTRA v23 Stargaze font loader fix
+
+Cause of the issue:
+- The app was referencing ASTRA/Stargaze by name, but no real @font-face source was loaded in the deployed files.
+- CSS fallbacks were therefore being used instead of the supplied Stargaze Stencil font.
+
+Fix included:
+- Added @font-face declarations for 'Stargaze Stencil' and 'ASTRA'.
+- Forced generated UI text, scanner text, loading text, map text, profile text, buttons and inputs to use the ASTRA font stack.
+- Left active email body text as a normal readable font.
+- Added assets/fonts/PLACE_STARGAZE_STENCIL_FONT_HERE.txt explaining where the supplied font must be placed.
+
+Required manual file placement:
+- Put the supplied font file into assets/fonts/ and name it stargaze-stencil.otf.
+- The font file itself is not bundled here.
+
+===== V24_MAP_LAYOUT_PROFILE_READABILITY_REPORT.txt =====
+ASTRA v24 map layout/profile readability update
+
+Changes:
+- Reverted overview clickable zone boxes to use the exact hotspot percentages from data/map-config.js, removing the v19 transformed-overlay method that made them drift.
+- Increased the map header space and allowed the planet overview summary to wrap to a second line instead of being clipped.
+- Widened the signal intel box to the full terminal width and adjusted map intel text sizing/spacing so coordinate text is less likely to split badly.
+- Planet Overview thumbnail label now displays as two lines: PLANET / OVERVIEW.
+- Profile panel text sizes and letter spacing increased for better readability.
+- JavaScript syntax checked with node --check.
+
+Reminder:
+- The Stargaze font still needs to be placed manually at assets/fonts/stargaze-stencil.otf after unzipping, because the font file itself is not bundled.
+
+===== V25_MAP_LOADING_RUNTIME_FIX_REPORT.txt =====
+ASTRA v25 map loading runtime fix
+
+Cause:
+- v24 added escapeHtml() inside the map thumbnail renderer.
+- This app did not have an escapeHtml() function, so opening the map threw a runtime error.
+- The loading overlay stayed visible because the map render failed before the page could reveal.
+
+Fix:
+- Replaced escapeHtml() with the existing escapeAttr() helper.
+- Kept the v24 map layout/profile readability changes.
+- Bumped the asset/cache version so browsers load the fixed app.js.
+- Ran node --check app.js successfully before exporting.
+
+===== V26_OVERVIEW_ZONE_FIX_AND_ASSET_UPDATE_REPORT.txt =====
+ASTRA v26 overview zone fix and updated overview asset
+
+Fixes:
+- Removed the map-zone-hotspot centering transform that was shifting overview clickable boxes up and left.
+- Hotspot rectangles now use the JSON x/y values as top-left coordinates, matching the editor logic.
+- Replaced assets/map-builder/overview-overlay.png with the newly supplied overview overlay image.
+- Rebuilt assets/map-overview.webp from the same supplied image.
+- Rebuilt assets/map-thumb-overview.webp from the same supplied image.
+- Bundled the supplied Stargaze font at assets/fonts/stargaze-stencil.otf when available.
+- Bumped cache version so browsers fetch the updated CSS/JS/assets.
+
+===== V27_ANDROID_CLS_STABILITY_REPORT.txt =====
+ASTRA v27 Android viewport / CLS stability fix
+
+Cause of the Android jumpiness:
+- Android Chrome/in-app browsers change visualViewport height while the browser top/bottom bars animate.
+- The app was recalculating the scale and centre position of the full 1080x1920 stage on those viewport changes.
+- That made the whole ASTRA UI jump/shift, especially while images/video/background layers were loading.
+
+Fix:
+- scaleStage now locks a stable app height and ignores normal toolbar/address-bar viewport wobble.
+- The height only resets on a real orientation/width change or a very large viewport change.
+- Removed interactive-widget=overlays-content from the viewport meta tag because it can increase visualViewport resize churn.
+- Added CSS containment and stronger fixed viewport rules to reduce layout recalculation/CLS.
+- Kept the v26 overview zone fix, new overview assets, and bundled Stargaze font.
+
+Note:
+- If testing in GitHub Pages inside an Android browser tab, the browser chrome will still take physical screen space.
+- For the cleanest full-screen result, use Add to Home Screen/PWA mode once the page is stable.
+
+===== V28_STRICT_PAGE_PRELOAD_REPORT.txt =====
+ASTRA v28 strict page preload under LOADING
+
+Requested behaviour:
+- Each page should fully load before displaying under the LOADING display.
+- The only assets allowed to show immediately are the background UI, the background UI back button, and the Roll Britannia logo.
+
+Changes made:
+- Critical UI layers are now limited to assets/background-ui.webp, assets/background-ui-back-button.webp, and assets/rb-logo.webp.
+- Scanner UI, Data Log UI, Mail UI, map terminal, space video, profile panel, dynamic page text, map images, inbox list, etc. remain hidden while LOADING is active.
+- revealWhenCriticalUiLoaded now waits for page images, non-camera video layers, and document fonts before revealing the page.
+- The scanner camera feed is not waited on because it requires permission and starts separately.
+- Failsafe maximum wait is 9 seconds to prevent permanent lock if an asset errors.
+- Cache version bumped to force GitHub/browser refresh.
+
+===== V29_CAMERA_FEED_NO_SPACE_OVERLAY_REPORT.txt =====
+ASTRA v29 camera feed / space background fix
+
+Requested behaviour:
+- On the scanner/camera display, once the camera is visible, the stars/space background MOV must not play over the top of the camera feed.
+
+Changes made:
+- The space-background-layer is no longer added on the anomalyDetail camera/scanner page.
+- The Camera Scanner placeholder is forced to full opacity instead of using the old 0.45 placeholder opacity.
+- The camera video is forced to fill its scanner box using object-fit: cover.
+- Added CSS safeguards to hide any space-background-layer on the anomalyDetail page and make #scannerVideo fully opaque.
+- Cache version bumped.
+
+===== V30_START_HOME_SCANNER_MAP_TEXT_REPORT.txt =====
+ASTRA v30 update
+
+Changes:
+- Map title/header text glow removed for clearer text.
+- Mini thumbnail text glow removed for Planet Overview, Zone 2, Zone 3, Zone 3A and Zone 4.
+- App now starts on Home UI instead of auto-opening the inbox.
+- First mission brief remains unread, so the inbox green flashing dot appears.
+- Startup shows INCOMING TRANSMISSION popup.
+- Space/star MOV background is restored on the scanner/camera page, but remains behind the camera feed.
+- Camera feed remains fully opaque, so the space MOV should not appear over/through the actual camera display.
+- SCANNING... status text moved slightly upward in its box.
+- Cache version bumped and JS syntax checked.
+
+===== V31_INCOMING_TRANSMISSION_UNREAD_REPORT.txt =====
+ASTRA v31 incoming transmission and unread inbox update
+
+Changes:
+- Incoming Transmission popup is narrower and positioned higher in the blank upper UI space.
+- App still starts on Home UI, not the inbox.
+- Mission Brief is forced to remain unread on startup so the green inbox dot appears.
+- activeMessageId is set to mission-brief so the first email is loaded when the inbox is opened.
+- mission-brief read flag is removed on boot, so its inbox list item uses the unread/closed-mail asset.
+- Cache version bumped and JS syntax checked.
+
+===== V32_INCOMING_TRANSMISSION_TIMING_REPORT.txt =====
+ASTRA v32 incoming transmission timing update
+
+Changes:
+- Incoming Transmission popup is narrower again.
+- App starts on Home UI without immediately showing the green inbox dot.
+- Incoming Transmission appears first.
+- A couple of seconds later, the mission brief becomes unread and the green inbox dot appears.
+- When a new email/message is added later, Incoming Transmission appears over the current UI first.
+- The new message is then revealed as unread after the same delay.
+- Inbox opens with the first/active message set to mission-brief on startup.
+- Cache version bumped and JS syntax checked.
+
+===== V33_NEW_TRANSMISSION_COPY_REPORT.txt =====
+ASTRA v33 new transmission copy update
+
+Changed the popup text from INCOMING TRANSMISSION to NEW TRANSMISSION.
+The existing popup styling/class remains in place so the smaller popup sizing still applies.
+Cache version bumped and JavaScript syntax checked.
+
+===== V34_INBOX_READ_STATE_LOCK_REPORT.txt =====
+ASTRA v34 inbox read-state lock
+
+Read-state behaviour is now explicitly locked:
+- Opening the inbox does not mark any message as read.
+- The green unread dot stays visible while unread messages exist.
+- The first/active email can be displayed in the inbox while still unread.
+- A message is only marked read when the user taps that specific message row/icon/text.
+- Once that message is marked read, its icon changes to the open/read asset and the green dot disappears if no other unread messages remain.
+- Cache version bumped and JavaScript syntax checked.
+
+===== V35_TRANSMISSION_LOADER_PINS_ROLLBRITANNIA_REPORT.txt =====
+ASTRA v35 transmission/loading/read-state/map-pin update
+
+Changes:
+- NEW TRANSMISSION no longer triggers any renderPage call or loading screen.
+- Startup popup waits until the Home UI has finished loading, then appears.
+- The green unread dot appears after the popup delay by refreshing the existing DOM, not by reloading the page.
+- New future messages use the same popup-over-current-screen behaviour without showing LOADING.
+- Popup moved slightly lower.
+- Discovered map pins now render green with the same soft blue outer halo; undiscovered pins stay red.
+- ASTRA TEMP HQ map location text now has a second line: ROLL BRITANNIA.
+- Opening inbox still does not mark messages as read.
+- JS syntax checked.
+
+===== V36_INBOX_CLICK_AND_SCANNING_POSITION_REPORT.txt =====
+ASTRA v36 inbox click and scanning status fix
+
+Fixes:
+- Restored the missing openInboxWithoutMarkingRead() helper that v35 referenced.
+- The Home inbox button now opens the inbox again without marking messages as read.
+- The SCANNING... / DATA FOUND status has been moved slightly lower and centred within its UI box.
+- Cache version bumped and JavaScript syntax checked.
+
+===== V37_PROFILE_GATE_INBOX_MANUAL_READ_REPORT.txt =====
+ASTRA v37 profile gate and manual inbox read behaviour
+
+Changes:
+- First app load now opens the Agent Profile screen if the agent profile has not been completed.
+- Added onboarding copy: WELCOME NEW AGENT / PLEASE FILL IN AND SAVE YOUR AGENT PROFILE TO CONTINUE.
+- Profile is locked until agent name, valid email, valid DOB and prize-draw consent are completed.
+- Roll Britannia/Astra updates checkbox remains optional.
+- Added date/month/year DOB fields and profile.completed tracking.
+- Profile save writes to local progress and attempts to save to Firebase if a Firebase/Firestore global is configured; otherwise it queues a local pending profile copy.
+- After onboarding save, Home loads and then NEW TRANSMISSION sequence runs.
+- Inbox now opens blank on the message display side until the user clicks a message.
+- Clicking a message marks it read and updates the message display in place without a loading screen.
+- Opening inbox itself does not mark any message read.
+- Scanning status position was not changed.
+
+===== V38_OPENING_SEQUENCE_INBOX_READ_FIX_REPORT.txt =====
+ASTRA v38 opening sequence and inbox read-state fix
+
+Fixes:
+- Restored the missing startHomeTransmissionSequence() helper used after Agent Profile save.
+- After profile save: Home loads, NEW TRANSMISSION appears, then the mission brief becomes unread and the green dot appears.
+- Opening inbox now shows the message list only; the right-hand message display stays blank until a message is clicked.
+- Mission brief uses the closed/unread email icon until clicked.
+- Clicking a message now marks it read, swaps its icon to open/read, and displays the email content on the right-hand side without a loading screen.
+- Opening inbox itself still does not mark the message as read.
+- Scanning position was not changed.
+
+===== V39_AGENT_PROFILE_LOCK_FILTER_LOGOUT_REPORT.txt =====
+ASTRA v39 agent profile lock/filter/logout update
+
+Changes:
+- Added blocked agent-name moderation for profanity/slurs/offensive nicknames using normalised matching.
+- After signup, Agent Profile opens in read-only view showing agent name, locked email address, and DOB.
+- Email address locks after signup and cannot be edited unless the user logs out and creates a new profile.
+- Added Edit Profile mode to change agent name, DOB, and updates preference.
+- Prize draw consent becomes locked/greyed out once selected.
+- Updates checkbox remains editable and saveable from the main profile page.
+- Added Log Out button. Logging out clears the local agent profile/session and returns to onboarding.
+- Email input font now shrinks as long email addresses are typed.
+- Popups are constrained to fit inside the portrait UI width instead of becoming too wide.
+- Existing Firebase save hook remains: saves to Firebase if configured, otherwise queues locally.
+
+===== V40_ONBOARDING_PROFILE_LOCK_POSITION_REPORT.txt =====
+ASTRA v40 onboarding profile position/click-lock update
+
+Changes:
+- First-run Agent Profile panel moved down by roughly the height of the welcome text box.
+- Roll Britannia logo is no longer clickable during the forced first-run profile/signup gate.
+- Back button remains disabled during the forced first-run profile/signup gate.
+- Profile form inputs and Save Profile remain clickable.
+- User cannot leave/profile-bypass until required fields are valid and Save Profile is clicked.
+- Cache version bumped and JavaScript syntax checked.
+
+===== V41_POPUP_WIDTH_AND_NAME_FILTER_REPORT.txt =====
+ASTRA v41 popup width and agent-name filter update
+
+Changes:
+- All app popups are now hard-capped to 620px wide, matching/under the Agent Profile HUD width.
+- This applies to profile saved, agent logged out, invalid email, validation messages, and new transmission popups.
+- Popups now wrap text instead of stretching wider than the main HUD.
+- Tightened blocked agent-name moderation to catch shorter profanity stems and additional offensive obfuscations.
+- Cache version bumped and JavaScript syntax checked.
+
+===== V42_EMAIL_SCALE_AND_PG_NAME_FILTER_REPORT.txt =====
+ASTRA v42 email scaling and PG profile-name filter update
+
+Changes:
+- Email address input now measures actual text width and shrinks the font until the full address fits on one line.
+- Read-only profile email display also scales down to fit on one line.
+- Tightened agent-name filtering for PG/universal suitability.
+- Added blocking for genital/sexual terms including clit/clitoris and related obfuscated/compact forms.
+- Cache version bumped and JavaScript syntax checked.
+
+===== V43_DICK_NAME_FILTER_ADJUSTMENT_REPORT.txt =====
+ASTRA v43 agent-name filter adjustment
+
+Changes:
+- DICK is now allowed as a legitimate nickname/name for Richard.
+- DICKHEAD remains blocked.
+- DICHEAD, DIKHEAD, and DIKKHEAD-style variants are blocked.
+- Existing PG/universal filtering remains in place for sexual terms, slurs, and profanity.
+- Cache version bumped and JavaScript syntax checked.
+
+===== V44_EMAIL_FIT_LIVE_SHRINK_REPORT.txt =====
+ASTRA v44 email live-fit update
+
+Changes:
+- Email address fitting now measures the actual rendered text with a hidden probe element.
+- The email field font-size is applied with !important so previous CSS cannot override it.
+- Email font refits during input, keyup, paste, focus, blur, change, and after layout settles.
+- Email field horizontal overflow is hidden and padding reduced so the whole address can fit.
+- Read-only profile email display also uses the same measured text fitting.
+- Cache version bumped and JavaScript syntax checked.
+
+===== V8_DEPLOY_README.txt =====
+ASTRA v8 public deploy
+
+This is the public app build.
+It does not include the editor.
+To change the map UI layout or map pin/box positions later, use the separate working editor ZIP and replace only:
+data/map-config.js
+
+The QR folder and printable scan target images are not included.
+
+===== V8_UI_LAYOUT_EDITOR_REPORT.txt =====
+ASTRA v8 UI layout editor update
+
+Changes:
+- The map page UI panel layout is now editable through map-editor.html in the working ZIP.
+- Map UI layout values live in data/map-config.js under window.ASTRA_MAP_UI_LAYOUT_CONFIG.
+- Default map terminal has been moved lower on the screen.
+- Loader text now says LOADING.
+- Loader is a smaller in-terminal style overlay instead of a full-screen blackout.
+- Background UI, Roll Britannia logo, and back button are treated as instant/critical UI layers.
+- The editor now has a Screen UI Layout mode for dragging the map page boxes, plus the existing Map Pins + Zone Boxes mode.
+- Public ZIP does not include QR folders or printable scan target images.
+
+===== data/EDIT_TEXT_HERE_README.txt =====
+ASTRA editable text locations
+
+General app/anomaly/inbox text:
+- Edit data/content.js
+
+Map page text, map image paths, pins, and overview zone boxes:
+- Edit data/map-config.js
+- Easiest method: use map-editor.html from the working/editor ZIP.
+
+For GitHub updates, you usually only need to replace:
+- data/content.js for app text changes
+- data/map-config.js for map layout/text changes
+
+Do not upload private printable scan targets or old QR folders to the public app.
+
+===== V45_STAGE_BOUND_POPUPS_CLEAN_NOTES =====
+Changes:
+- Popups are now appended inside the scaled app stage instead of the browser viewport.
+- This prevents popups from appearing wider than the main HUD/profile panel on mobile or desktop.
+- Popup max widths: normal 620 stage px, NEW TRANSMISSION 420 stage px.
+- Removed scattered TXT files and consolidated them into this ASTRA_BUILD_NOTES.txt file.
+- Removed assets/fonts/PLACE_STARGAZE_STENCIL_FONT_HERE.txt as the real stargaze-stencil.otf is present.
+- Cache version bumped and JavaScript syntax checked.
+
+===== V46_PROFILE_WIDTH_POPUPS =====
+Changes:
+- Popups now use the same width and horizontal position as the current Agent Profile panel.
+- Popup left=170px, width=740px in the 1080px HUD stage.
+- Normal and NEW TRANSMISSION popups share that same width and centred alignment.
+- Text wraps vertically instead of expanding width.
+- Cache version bumped and JavaScript syntax checked.
+
+===== V47_INBOX_REOPEN_TRANSMISSION_SIZE =====
+Changes:
+- NEW TRANSMISSION popup now uses the full Agent Profile popup width and a much larger single-line font.
+- Inbox now reopens the last already-read/opened message when returning to the inbox.
+- Inbox still opens blank if no message has been clicked yet.
+- Opening inbox still does not mark unread messages as read.
+- Active email message content box moved down 15px for more gap below the message header.
+- Cache version bumped and JavaScript syntax checked.
+
+===== V48_EMAIL_CONTENT_ASTRA_SPACING =====
+Changes:
+- Email message body now uses the ASTRA/Stargaze font instead of the normal readable fallback font.
+- Increased letter spacing, word spacing, and line spacing for better mobile legibility.
+- Email header also uses ASTRA with slightly improved spacing.
+- Cache version bumped and JavaScript syntax checked.
+
+===== V49_MAP_INTEL_COPY_ZONE_COORDINATE_LIST =====
+Changes:
+- Mando Metalsmith standRef now reads only MANDO METALSMITH, removing '- ANOMALY LOCATED'.
+- Map intel label changed from SIGNAL INTEL to PAX ASTRA INTEL.
+- Default zone intel body now appends all anomaly coordinates for that zone.
+- If an anomaly is not discovered, the coordinate line says ANOMALY UNKNOWN, HEAD TO COORDINATES TO EXPLORE.
+- If an anomaly is discovered, the coordinate line shows the anomaly name.
+- Cache version bumped and JavaScript syntax checked.
+
+===== V50_STORY_TEXT_ANOMALY_LOG_POLISH =====
+Changes:
+- Rewrote mission brief so ASTRA does not know the anomaly types before scanning.
+- Rewrote five-scan and six-scan emails to better match the mystery/survey storyline.
+- Rewrote field report emails to be less repetitive and more discovery-led.
+- Rewrote the three scanner/data snippets for each anomaly to feel more otherworldly and interesting.
+- Added a light Valbury Easter egg reference in a small number of anomaly snippets.
+- Data Log unresolved entries now show ANOMALY LOCATION plus the relevant ASTRA coordinates instead of app-like instruction text.
+- Unknown anomaly placeholder image now gets subtle CSS motion only while unresolved.
+- Named/scanned anomaly animations were not given extra CSS movement.
+- Cache version bumped and JavaScript syntax checked.
+
+===== V51_MISSION_BRIEF_UKGE_LANGUAGE_FIX =====
+Changes:
+- Rewrote the opening mission brief to match the requested light-hearted search-and-scan storyline.
+- Removed wording that implied signatures were moving or shifting.
+- Standardised UKGE wording to 'the unknown graphite exoplanet UKGE'.
+- Removed 'field identity sealed' wording and replaced it with investigation-pending scanner confirmation language.
+- Updated General Star Guardian sign-off format to two lines.
+- Cache version bumped and JavaScript syntax checked.
+
+===== V52_MAP_DATALOG_EMAIL_COPY_FIT =====
+- Data Log text boxes increased by 20px total height, 10px up and 10px down.
+- Zone signal intel box increased downward by 20px.
+- Zone coordinate lines shortened to 'Zx-??? - ANOMALY UNKNOWN - HEAD TO COORDINATES'.
+- Map coordinates restored to Z2/Z3/Z3A/Z4 style, with specific known coordinates preserved.
+- Overview zone clickable hotspot outlines hidden while labels remain visible and zones remain clickable.
+- Mission brief shortened, sentence-per-paragraph style restored, U.K.G.E. wording updated.
+- All email signoffs use Contain / Control / Consider and General StarGuardian format.
+- Map summary font increased and allowed to wrap over two lines.
+
+===== V53_HEADER_PANEL_LAYOUT_JSON =====
+- Applied supplied UI layer JSON.
+- Royal Britannia logo updated to x=75 y=60 width=124 height=50 zIndex=130.
+- Back button updated to x=791 y=48 width=240 height=80 zIndex=140.
+- Added new panel-left.webp and panel-right.webp to assets.
+- Injected new header panels across pages using the main Background UI/header system.
+- New left panel matches back button position at x=791 y=48 width=240 height=80 zIndex=138.
+- New right panel sits at x=51 y=48 width=241 height=80 zIndex=104.
+- App image layers keep object-fit: contain, so the Royal Britannia logo is not stretched to fill its box.
+
+===== V54_HEADER_LAYOUT_UPDATE =====
+- Applied supplied ASTRA_HEADER_ASSET_LAYOUT_CONFIG.
+- Royal Britannia logo set to x=80 y=48 width=180 height=72 zIndex=130.
+- Back button set to x=782 y=39 width=260 height=92 zIndex=140.
+- Left blank arrow panel kept matched to the updated back button position/size.
+- Right blank arrow panel kept at its v53 position.
+- Cache version bumped and JavaScript syntax checked.
+
+===== V55_BLANK_ARROWS_TRACK_BACK_BUTTON =====
+- Same-direction blank arrow panel now always matches the back button position and scale.
+- Same-direction panel: x=782 y=39 width=260 height=92 zIndex=138.
+- Back button remains above it at zIndex=140.
+- Opposite-direction blank arrow panel now mirrors the back button on the left-hand side.
+- Mirrored panel: x=38 y=39 width=260 height=92 zIndex=104.
+- Header layout config, layout JSON, and embedded app layout were all updated.
+- Cache version bumped and JavaScript syntax checked.
+
+===== V56_RB_LOGO_HOME_BLANK_BUTTON_GLOW_FIX =====
+- Royal Britannia logo moved to x=60 y=37 width=190 height=80 zIndex=130.
+- Removed back-button glow from the same-direction blank arrow panel under the back button.
+- Renamed injected blank arrow panel layer so it does not trigger the app's back-button glow logic.
+- Added CSS safeguard to prevent glow/filter on astra_header_panel_left.
+- Cache version bumped and JavaScript syntax checked.
+
+===== V57_HEADER_JSON_POSITION_UPDATE =====
+- Applied supplied header editor JSON.
+- Left mirrored blank panel set to x=44 y=39 width=260 height=92 zIndex=104.
+- Roll Britannia logo set to x=78 y=44 width=173 height=73 zIndex=130.
+- Blank panel under back button set to x=782 y=39 width=260 height=92 zIndex=138.
+- Back button set to x=782 y=39 width=260 height=92 zIndex=140.
+- Header config, layout JSON, and embedded app layout were updated.
+- Cache version bumped and JavaScript syntax checked.
+
+===== V58_PRELOAD_BLANK_HEADER_PANELS =====
+- Blank header arrow panels are now treated as critical UI shell assets.
+- During LOADING, the background UI, Roll Britannia logo, back button if present, and both blank arrow panels remain visible immediately.
+- Other page-specific UI remains hidden until the page assets are ready.
+- Cache version bumped and JavaScript syntax checked.

@@ -1,6 +1,6 @@
 // ASTRA FIELD TERMINAL CONTENT FILE
 window.ASTRA_CONTENT = {
-  "planet": "Unknown Graphite Exoplanet (UK.G.E.)",
+  "planet": "the unknown graphite exoplanet (U.K.G.E.)",
   "motto": "Contain. Control. Consider.",
   "youtube": "https://www.youtube.com/playlist?list=PLWh6zjkuSLMD8saDiL2UjJOzB-M_i8Oms",
   "markers": [
@@ -27,13 +27,13 @@ window.ASTRA_CONTENT = {
         "strong": "rgba(46,220,255,0.95)"
       },
       "info": [
-        "Fossilised pressure mark still emits low residual energy ripples.",
-        "Pattern suggests a heavy native organism with deliberate gait control.",
-        "Residual glow indicates the ground was chemically altered by contact."
+        "The mark holds pressure memory like the ground is trying to remember a visitor.",
+        "Stride spacing suggests intent, but no matching creature sits in ASTRA records.",
+        "A faint afterglow trails the print; Valbury sand never behaved this politely."
       ],
-      "summary": "Fossilised pressure mark emits low residual energy ripples.",
+      "summary": "A pressure mark keeps echoing something that walked away.",
       "header": "FIELD REPORT: TRACKWAY IMPRESSION",
-      "body": "Agent,\n\nScan received.\n\nThe Trackway Impression is more than a simple footprint. Residual energy is still moving through the compressed surface, suggesting the creature that made it actively altered the terrain as it passed.\n\nThis is a very promising sign. UKGE supports mobile native life, and that life appears strong, deliberate, and biologically active. Continue the survey.\n\n— General Starguardian, Director of ASTRA"
+      "body": "Agent,\n\nScan received.\n\nThe recovered mark is more than a simple print.\n\nThe ground is still holding a faint memory of whatever passed over it.\n\nASTRA cannot yet confirm what made it, but the trace suggests something large, deliberate, and worth investigating.\n\nAnd remember:\nContain\nControl\nConsider\n\nGeneral StarGuardian\nDirector of ASTRA"
     },
     {
       "id": "magenta-fungal-bloom",
@@ -50,13 +50,13 @@ window.ASTRA_CONTENT = {
         "strong": "rgba(255,58,223,0.95)"
       },
       "info": [
-        "Cluster vents spores in timed biological cycles.",
-        "Crown-like growths appear to feed on mineral-rich surface deposits.",
-        "Air around the bloom should be treated as unsafe without filtration."
+        "Petal-crowns pulse in timed bursts; the rhythm is too tidy to dismiss.",
+        "Surface dust lifts around it before the scanner registers movement.",
+        "Air samples sparkle, then vanish, like the world is hiding its breath."
       ],
-      "summary": "Cluster vents spores in timed biological cycles.",
+      "summary": "A crown-like growth opens in strange timed pulses.",
       "header": "FIELD REPORT: SPORE-CROWN BLOOM",
-      "body": "Agent,\n\nScan received.\n\nThe Spore-Crown Bloom is venting material in regular biological cycles, showing that UKGE flora is not dormant but actively growing, reacting, and reproducing.\n\nThis is another strong indicator that the planet can support complex thriving life. Maintain caution near airborne matter, and continue scanning.\n\n— General Starguardian, Director of ASTRA"
+      "body": "Agent,\n\nScan received.\n\nThe recovered structure is opening in measured cycles.\n\nASTRA cannot yet decide whether it is plant, fungus, mineral, or something that refuses tidy labels.\n\nTreat any drifting particles as part of the anomaly until Pax Astra says otherwise.\n\nAnd remember:\nContain\nControl\nConsider\n\nGeneral StarGuardian\nDirector of ASTRA"
     },
     {
       "id": "purple-liquid-basin",
@@ -73,13 +73,13 @@ window.ASTRA_CONTENT = {
         "strong": "rgba(167,103,255,0.95)"
       },
       "info": [
-        "Contained liquid shows active rippling without external disturbance.",
-        "Fluid sample has unknown mineral, organic, or reactive contamination.",
-        "Liquid confirms surface fluid presence but must be treated as non-potable."
+        "The liquid answers no visible wind, touch, heat, or gravity shift.",
+        "Scanner audio picked up a soft harmonic under the ripple pattern.",
+        "Do not drink it. Do not name it. It may already be listening."
       ],
-      "summary": "Contained liquid ripples without external disturbance.",
+      "summary": "A contained pool ripples without visible contact.",
       "header": "FIELD REPORT: RESONANT LIQUID BASIN",
-      "body": "Agent,\n\nScan received.\n\nThe Resonant Liquid Basin confirms exposed fluid on UKGE. The surface remains active without visible contact, suggesting a highly unusual but exciting chemical or biological process.\n\nIt is not yet authorised for direct use, but it is a very encouraging sign that UKGE supports dynamic surface resources. Continue scanning.\n\n— General Starguardian, Director of ASTRA"
+      "body": "Agent,\n\nScan received.\n\nA basin of exposed material has been confirmed.\n\nASTRA is refusing to call it water until it behaves like water.\n\nThe surface is moving without touch, wind, or obvious force, which makes it fascinating and absolutely not for drinking.\n\nAnd remember:\nContain\nControl\nConsider\n\nGeneral StarGuardian\nDirector of ASTRA"
     },
     {
       "id": "lime-gas-vent",
@@ -96,13 +96,13 @@ window.ASTRA_CONTENT = {
         "strong": "rgba(143,255,56,0.95)"
       },
       "info": [
-        "Vent releases luminous vapour from a sealed surface fracture.",
-        "Gas plume movement suggests continuing pressure beneath the crust.",
-        "Atmospheric readings may fluctuate near active vents and fissures."
+        "The plume vents upward, pauses, then resumes like a buried engine breathing.",
+        "Pressure below the crust is active, but the fracture edge remains sealed.",
+        "ASTRA sensors briefly mistook the vapour for a distress beacon."
       ],
-      "summary": "Vent releases luminous vapour from a sealed surface fracture.",
+      "summary": "A sealed fracture releases luminous vapour in pulses.",
       "header": "FIELD REPORT: PRESSURE GAS VENT",
-      "body": "Agent,\n\nScan received.\n\nThe Pressure Gas Vent confirms that UKGE remains geologically active. Movement under the crust suggests an energetic world that is still shifting, venting, and renewing itself.\n\nThat level of activity makes UKGE scientifically exciting and potentially very rich in future discoveries. Continue the survey.\n\n— General Starguardian, Director of ASTRA"
+      "body": "Agent,\n\nScan received.\n\nA luminous emission point has been logged.\n\nThe release pattern is too regular to dismiss as simple leakage.\n\nSomething below the surface is producing pressure in a way Pax Astra has not yet classified.\n\nAnd remember:\nContain\nControl\nConsider\n\nGeneral StarGuardian\nDirector of ASTRA"
     },
     {
       "id": "gold-sap-stump",
@@ -119,13 +119,13 @@ window.ASTRA_CONTENT = {
         "strong": "rgba(255,216,74,0.95)"
       },
       "info": [
-        "Severed organic stump continues to exude luminous sap.",
-        "Secretion movement suggests the tissue remains biologically active.",
-        "May indicate regenerative flora or a defensive chemical response."
+        "The cut surface keeps producing luminous material after visible damage.",
+        "Energy readings rise whenever the scanner gets close, then settle again.",
+        "It may be healing, warning, feeding, or politely refusing to die."
       ],
-      "summary": "Severed organic stump continues to exude luminous sap.",
+      "summary": "A damaged organic column continues to bleed gold light.",
       "header": "FIELD REPORT: LUMINOUS SAP STUMP",
-      "body": "Agent,\n\nScan received.\n\nThe Luminous Sap Stump continues to exude material despite visible damage, suggesting regeneration, resilience, or a larger active system beneath the surface.\n\nThis is another excellent sign that UKGE supports vigorous, adaptable plant life. Continue the survey.\n\n— General Starguardian, Director of ASTRA"
+      "body": "Agent,\n\nScan received.\n\nThis structure appears damaged, but not inactive.\n\nThe exposed surface is still producing luminous material in steady movement.\n\nPax Astra has seen resilient worlds before, but this feels less like survival and more like refusal.\n\nAnd remember:\nContain\nControl\nConsider\n\nGeneral StarGuardian\nDirector of ASTRA"
     },
     {
       "id": "orange-geode-core",
@@ -142,36 +142,36 @@ window.ASTRA_CONTENT = {
         "strong": "rgba(255,156,46,0.95)"
       },
       "info": [
-        "Crystalline formation refracts a warm internal energy pulse.",
-        "Structure appears stable while storing measurable energy in layers.",
-        "Material may be useful for shielding, signal focus, or power storage."
+        "Layered crystal holds warmth without a matching external source.",
+        "Light bends inward first, then exits brighter than it arrived.",
+        "If this is a battery, UKGE built it without asking our physics nicely."
       ],
-      "summary": "Crystalline formation refracts a warm internal energy pulse.",
+      "summary": "A crystal chamber stores warm pulses like bottled sunrise.",
       "header": "FIELD REPORT: EMBERHEART GEODE",
-      "body": "Agent,\n\nScan received.\n\nThe Emberheart Geode is storing and refracting energy through layered crystal growth. This may be one of UKGE's most valuable natural resources.\n\nIf this material can be understood and harnessed, it could offer real scientific and practical value. Continue the anomaly sweep.\n\n— General Starguardian, Director of ASTRA"
+      "body": "Agent,\n\nScan received.\n\nA crystalline formation has been logged with a stable internal pulse.\n\nThe chamber seems to hold warmth without a clear source.\n\nIf this is a battery, the U.K.G.E. built it without asking our physics nicely.\n\nAnd remember:\nContain\nControl\nConsider\n\nGeneral StarGuardian\nDirector of ASTRA"
     }
   ],
   "missionBrief": {
     "id": "mission-brief",
-    "title": "MISSION BRIEF: UKGE SURVEY",
-    "body": "Agent,\n\nASTRA has detected six anomaly signatures across Unknown Graphite Exoplanet (UK.G.E.).\n\nCurrent readings suggest active liquid, mineral energy storage, biological growth, atmospheric venting, organic secretion, and evidence of mobile native life.\n\nUse your field scanner to locate and scan each anomaly marker. Each confirmed scan will update your Data Log and send a field report to this inbox.\n\nUKGE is already showing strong signs of being a fascinating and highly promising world. Gather what you can, explore what you can, and continue the survey for as long as your mission window allows.\n\n— General Starguardian, Director of ASTRA"
+    "title": "MISSION BRIEF: U.K.G.E. SURVEY",
+    "body": "Agent,\n\nASTRA has intercepted anomalous signals from the unknown graphite exoplanet (U.K.G.E.).\n\nYour first mission should be a straightforward search-and-collect survey with no confirmed danger.\n\nPax Astra scans suggest the U.K.G.E. is rich with life in many different forms, spread across a wide variety of terrain.\n\nExplore as much of this world as your mission window allows.\n\nCheck the paths, corners, stalls, and strange little nooks that catch your eye.\n\nASTRA has located six potentially vital anomalous signals that are especially worth investigating.\n\nYour ASTRA map has been programmed with the relevant coordinates.\n\nFollow the map to the correct zone, locate the anomaly site, and use your scanner to record whatever is happening there.\n\nOnce the scan is complete, your terminal will transmit the data back to Pax Astra and you should receive a new transmission confirming the transfer.\n\nThank you for your service, Agent.\n\nAnd remember:\nContain\nControl\nConsider\n\nGeneral StarGuardian\nDirector of ASTRA"
   },
   "fiveScanMessage": {
     "id": "mission-status-5",
     "title": "MISSION STATUS UPDATE",
-    "body": "Agent,\n\nASTRA has received enough anomaly data to establish a strong UKGE survey profile.\n\nThe findings are highly encouraging. UKGE is biologically active, geologically lively, chemically diverse, and full of promising signs for thriving life and valuable discovery.\n\nYou are encouraged to continue exploring UKGE and all it has to offer for as long as time allows. If you wish, you may also return to ASTRA HQ at the Roll Britannia stand to collect any physical reward you have earned so far.\n\n— General Starguardian, Director of ASTRA"
+    "body": "Agent,\n\nFive anomaly reports have now reached Pax Astra.\n\nThe U.K.G.E. is proving livelier, stranger, and more promising than the first scans suggested.\n\nOne priority signal remains unresolved.\n\nIf your mission window allows, locate the final coordinate before returning to ASTRA HQ at the Roll Britannia stand.\n\nAnd remember:\nContain\nControl\nConsider\n\nGeneral StarGuardian\nDirector of ASTRA"
   },
   "sixScanMessage": {
     "id": "mission-complete-6",
     "title": "MISSION COMPLETE",
-    "baseBody": "Agent,\n\nASTRA confirms that all six UKGE anomaly signatures have been documented.\n\nThe final findings are extremely positive. UKGE appears to be a vibrant world with active geology, thriving biological processes, unusual liquids, valuable mineral formations, and strong evidence that life can flourish here.\n\nThis is a fantastic place for future exploration. You are encouraged to keep exploring UKGE and all it has to offer for as long as you have time available.\n\nReturn to ASTRA HQ at the Roll Britannia stand to collect any physical rewards you have earned.",
+    "baseBody": "Agent,\n\nAll six anomaly readings have been recovered from the U.K.G.E.\n\nPax Astra is processing a survey profile filled with unusual life signs, strange materials, and promising field data.\n\nThis is not the end of the investigation.\n\nIt is the start of a much bigger one.\n\nReturn to ASTRA HQ at the Roll Britannia stand to collect any physical rewards you have earned.",
     "endings": {
       "emailPrizeUpdates": "Your prize draw details are logged. ASTRA will contact you by email if you are successful in the Special Agent's Draw, and Roll Britannia may also contact you about future ASTRA missions.",
       "emailPrize": "Your prize draw details are logged. ASTRA will contact you by email if you are successful in the Special Agent's Draw.",
       "emailNoPrize": "Your contact details are saved. If you would also like to enter the Special Agent's Draw, open Agent Profile, tick the prize draw box, and save your details.",
       "noEmail": "If you want ASTRA to contact you for the Special Agent's Draw, open Agent Profile, enter your email address, tick the prize draw box, and save your details."
     },
-    "signoff": "— General Starguardian, Director of ASTRA"
+    "signoff": "And remember:\nContain\nControl\nConsider\n\nGeneral StarGuardian\nDirector of ASTRA"
   },
   "editingGuide": {
     "purpose": "Edit this file to change app wording. Text in this file is pulled into the game automatically.",
@@ -203,8 +203,8 @@ window.ASTRA_CONTENT = {
     "scannerIdleWord": "SCANNING",
     "scannerDataFound": "DATA FOUND",
     "scannerInstruction": "AIM SCANNER\n\n\nAT ANOMALY",
-    "unresolvedSignalTitle": "UNRESOLVED SIGNAL",
-    "unresolvedSignalDescription": "Scan anomaly marker to reveal classification and field data.",
+    "unresolvedSignalTitle": "ANOMALY LOCATION",
+    "unresolvedSignalDescription": "Coordinates logged. Investigation pending scanner confirmation.",
     "mapComingSoon": "COMING SOON",
     "simulateScanButton": "SIMULATE SCAN",
     "astraAdventuresOpening": "ASTRA ADVENTURES LINK OPENING",

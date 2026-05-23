@@ -2,7 +2,7 @@
 const stateKey = 'astra-field-terminal-progress-v9-animated-anomalies';
 const TRANSPARENT_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
 
-const ASTRA_ASSET_VERSION = '20260523-v29-camera-feed-no-space-overlay-1';
+const ASTRA_ASSET_VERSION = '20260523-v58-preload-blank-header-panels-1';
 function versionedAsset(src){
   if(!src || String(src).startsWith('data:') || String(src).startsWith('http')) return src;
   return `${src}${String(src).includes('?') ? '&' : '?'}v=${ASTRA_ASSET_VERSION}`;
@@ -26,12 +26,12 @@ const ASTRA_DEFAULT_MAP_ZONES = [
       {target:'zone-4', x:75.29, y:68.28, width:36, height:27}
     ],
     pins: [
-      {anomalyId:'cyan-trackway', zone:'ZONE 2', x:21.96, y:44.16, coordinates:'ASTRA COORDINATES: Z2 / GRID A-01', standRef:'UKGE REF: ZONE 2-472'},
-      {anomalyId:'magenta-fungal-bloom', zone:'ZONE 2', x:22.71, y:58.54, coordinates:'ASTRA COORDINATES: Z2 / GRID B-02', standRef:'UKGE REF: ZONE 2-536'},
-      {anomalyId:'purple-liquid-basin', zone:'ZONE 3A', x:54.79, y:37.37, coordinates:'ASTRA COORDINATES: Z3A / GRID C-03', standRef:'UKGE REF: ZONE 3A-344'},
-      {anomalyId:'lime-gas-vent', zone:'ZONE 3', x:25.79, y:33.35, coordinates:'ASTRA COORDINATES: Z3 / GRID D-04', standRef:'UKGE REF: ZONE 3-626'},
-      {anomalyId:'gold-sap-stump', zone:'ZONE 4', x:65.46, y:61.87, coordinates:'ASTRA COORDINATES: Z4 / GRID E-05', standRef:'UKGE REF: ZONE 4-474'},
-      {anomalyId:'orange-geode-core', zone:'ZONE 4', x:78.08, y:67.21, coordinates:'ASTRA COORDINATES: Z4 / GRID F-06', standRef:'UKGE REF: ZONE 4-702'}
+      {anomalyId:'cyan-trackway', zone:'ZONE 2', x:21.96, y:44.16, coordinates:'ASTRA COORDINATES: Z2-894', standRef:'UKGE REF: ZONE 2-472'},
+      {anomalyId:'magenta-fungal-bloom', zone:'ZONE 2', x:22.71, y:58.54, coordinates:'ASTRA COORDINATES: Z2-???', standRef:'UKGE REF: ZONE 2-536'},
+      {anomalyId:'purple-liquid-basin', zone:'ZONE 3A', x:54.79, y:37.37, coordinates:'ASTRA COORDINATES: Z3A-???', standRef:'UKGE REF: ZONE 3A-344'},
+      {anomalyId:'lime-gas-vent', zone:'ZONE 3', x:25.79, y:33.35, coordinates:'ASTRA COORDINATES: Z3-???', standRef:'UKGE REF: ZONE 3-626'},
+      {anomalyId:'gold-sap-stump', zone:'ZONE 4', x:65.46, y:61.87, coordinates:'ASTRA COORDINATES: Z4-???', standRef:'UKGE REF: ZONE 4-474'},
+      {anomalyId:'orange-geode-core', zone:'ZONE 4', x:78.08, y:67.21, coordinates:'ASTRA COORDINATES: Z4-234', standRef:'UKGE REF: ZONE 4-702'}
     ]
   },
   {
@@ -45,8 +45,8 @@ const ASTRA_DEFAULT_MAP_ZONES = [
     thumbGlow: 'rgba(255,226,75,.28)',
     summary: 'Expanded close-range layout for the Zone 2 anomaly sweep.',
     pins: [
-      {anomalyId:'cyan-trackway', zone:'ZONE 2', x:37, y:54, coordinates:'ASTRA COORDINATES: Z2 / GRID A-01', standRef:'UKGE REF: ZONE 2-472'},
-      {anomalyId:'magenta-fungal-bloom', zone:'ZONE 2', x:51, y:43, coordinates:'ASTRA COORDINATES: Z2 / GRID B-02', standRef:'UKGE REF: ZONE 2-536'}
+      {anomalyId:'cyan-trackway', zone:'ZONE 2', x:37, y:54, coordinates:'ASTRA COORDINATES: Z2-894', standRef:'UKGE REF: ZONE 2-472'},
+      {anomalyId:'magenta-fungal-bloom', zone:'ZONE 2', x:51, y:43, coordinates:'ASTRA COORDINATES: Z2-???', standRef:'UKGE REF: ZONE 2-536'}
     ]
   },
   {
@@ -60,7 +60,7 @@ const ASTRA_DEFAULT_MAP_ZONES = [
     thumbGlow: 'rgba(44,255,106,.24)',
     summary: 'Expanded close-range layout for the Zone 3 anomaly sweep.',
     pins: [
-      {anomalyId:'lime-gas-vent', zone:'ZONE 3', x:52, y:48, coordinates:'ASTRA COORDINATES: Z3 / GRID D-04', standRef:'UKGE REF: ZONE 3-626'}
+      {anomalyId:'lime-gas-vent', zone:'ZONE 3', x:52, y:48, coordinates:'ASTRA COORDINATES: Z3-???', standRef:'UKGE REF: ZONE 3-626'}
     ]
   },
   {
@@ -74,7 +74,7 @@ const ASTRA_DEFAULT_MAP_ZONES = [
     thumbGlow: 'rgba(46,220,255,.25)',
     summary: 'Expanded close-range layout for the Zone 3A anomaly sweep.',
     pins: [
-      {anomalyId:'purple-liquid-basin', zone:'ZONE 3A', x:64, y:45, coordinates:'ASTRA COORDINATES: Z3A / GRID C-03', standRef:'UKGE REF: ZONE 3A-344'}
+      {anomalyId:'purple-liquid-basin', zone:'ZONE 3A', x:64, y:45, coordinates:'ASTRA COORDINATES: Z3A-???', standRef:'UKGE REF: ZONE 3A-344'}
     ]
   },
   {
@@ -88,8 +88,8 @@ const ASTRA_DEFAULT_MAP_ZONES = [
     thumbGlow: 'rgba(255,155,46,.26)',
     summary: 'Expanded close-range layout for the Zone 4 anomaly sweep.',
     pins: [
-      {anomalyId:'gold-sap-stump', zone:'ZONE 4', x:77, y:76, coordinates:'ASTRA COORDINATES: Z4 / GRID E-05', standRef:'UKGE REF: ZONE 4-474'},
-      {anomalyId:'orange-geode-core', zone:'ZONE 4', x:54, y:18, coordinates:'ASTRA COORDINATES: Z4 / GRID F-06', standRef:'UKGE REF: ZONE 4-702'}
+      {anomalyId:'gold-sap-stump', zone:'ZONE 4', x:77, y:76, coordinates:'ASTRA COORDINATES: Z4-???', standRef:'UKGE REF: ZONE 4-474'},
+      {anomalyId:'orange-geode-core', zone:'ZONE 4', x:54, y:18, coordinates:'ASTRA COORDINATES: Z4-234', standRef:'UKGE REF: ZONE 4-702'}
     ]
   }
 ];
@@ -99,12 +99,12 @@ const ASTRA_MAP_ZONES = (Array.isArray(window.ASTRA_MAP_ZONES_CONFIG) && window.
 const ASTRA_MAP_THUMB_ZONE_IDS = (Array.isArray(window.ASTRA_MAP_THUMB_ZONE_IDS_CONFIG) && window.ASTRA_MAP_THUMB_ZONE_IDS_CONFIG.length)
   ? window.ASTRA_MAP_THUMB_ZONE_IDS_CONFIG
   : ASTRA_MAP_ZONES.filter(zone => zone.id !== 'overview').map(zone => zone.id);
-const EMBEDDED_LAYOUT = {"project":"astra-field-terminal-layout","stage":{"width":1080,"height":1920},"activePage":"home","pages":{"home":{"name":"Home Terminal","layers":[{"id":"img_1778812650015_8","type":"image","name":"futuristic sci fi scanner interface panel","assetId":"futuristic_sci_fi_scanner_interface_panel","asset":"assets/scanner-button.webp","x":319,"y":275,"width":471,"height":110,"rotation":0,"opacity":1,"zIndex":10,"visible":true,"locked":false,"fit":"contain","alpha":true},{"id":"img_1778812651099_9","type":"image","name":"map vertical transparent","assetId":"map_vertical_transparent","asset":"assets/map-vertical.webp","x":68,"y":685,"width":122,"height":455,"rotation":0,"opacity":1,"zIndex":20,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1778812652000_10","type":"image","name":"inbox vertical transparent","assetId":"inbox_vertical_transparent","asset":"assets/inbox-vertical.webp","x":894,"y":699,"width":122,"height":425,"rotation":0,"opacity":1,"zIndex":30,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1778812680450_11","type":"image","name":"futuristic data log ui panel","assetId":"futuristic_data_log_ui_panel","asset":"assets/data-log-button.webp","x":262,"y":1721,"width":558,"height":161,"rotation":0,"opacity":1,"zIndex":40,"visible":true,"locked":false,"fit":"contain","alpha":true},{"id":"img_1778813068385_23","type":"image","name":"astronaut profile icon transparent","assetId":"astronaut_profile_icon_transparent","asset":"assets/astronaut-profile-icon.webp","x":189,"y":1528,"width":186,"height":174,"rotation":0,"opacity":1,"zIndex":80,"visible":true,"locked":false,"fit":"contain","alpha":true},{"id":"img_1778813085846_24","type":"image","name":"signal core radar transparent","assetId":"signal_core_radar_transparent","asset":"assets/home-screen-anomaly-tracker.webp","x":280,"y":855,"width":540,"height":597,"rotation":-60,"opacity":1,"zIndex":60,"visible":true,"locked":false,"fit":"contain","alpha":true},{"id":"img_1778813183493_26","type":"image","name":"RB LOWECASE LOGO R","assetId":"RB_LOWECASE_LOGO_R","asset":"assets/rb-logo.webp","x":825,"y":45,"width":200,"height":80,"rotation":0,"opacity":1,"zIndex":70,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1778956425699_2","type":"image","name":"Background UI.png","assetId":"upload_1778956403772_1","asset":"assets/background-ui.webp","x":-3,"y":-3,"width":1084,"height":1925,"rotation":0,"opacity":1,"zIndex":-20,"visible":true,"locked":true,"fit":"contain","alpha":true}]},"inbox":{"name":"Inbox / Messages","layers":[{"id":"img_1778813392603_29","type":"image","name":"Mail UI","assetId":"futuristic_cyberpunk_ui_panel_design","asset":"assets/mail-ui.webp","x":45,"y":216,"width":991,"height":1409,"rotation":0,"opacity":1,"zIndex":-10,"visible":true,"locked":true,"fit":"contain","alpha":false},{"id":"text_1778815996491_41","type":"text","name":"MAIL MESSAGE HEADER","text":"MAIL MESSAGE HEADER\n\n","x":406,"y":490,"width":550,"height":66,"rotation":0,"opacity":1,"zIndex":150,"visible":true,"locked":false,"fontKey":"astra","fontSize":44,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1778816071269_42","type":"text","name":"Mail Message Content","text":"Mail Message Content\n\n","x":412,"y":568,"width":519,"height":831,"rotation":0,"opacity":1,"zIndex":150,"visible":true,"locked":true,"fontKey":"astra","fontSize":36,"color":"#2cff6a","align":"left","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1778816152391_43","type":"text","name":"Close Button","text":"x","x":926,"y":335,"width":60,"height":93,"rotation":0,"opacity":1,"zIndex":170,"visible":true,"locked":false,"fontKey":"astra","fontSize":65,"color":"#2edcff","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"img_1779027862465_4","type":"image","name":"Mail Open Icon.png","assetId":"upload_1779027861036_3","asset":"assets/mail-open-icon.webp","x":130,"y":500,"width":72,"height":135,"rotation":0,"opacity":1,"zIndex":180,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"text_1779027892348_5","type":"text","name":"Mail Message Content Copy","text":"Mail Message Header\n\n","x":210,"y":525,"width":137,"height":87,"rotation":0,"opacity":1,"zIndex":190,"visible":true,"locked":true,"fontKey":"astra","fontSize":21,"color":"#2cff6a","align":"left","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"image_1779027955247_6","type":"image","name":"Mail Open Icon.png Copy","assetId":"upload_1779027861036_3","asset":"assets/mail-open-icon.webp","x":130,"y":610,"width":72,"height":135,"rotation":0,"opacity":1,"zIndex":200,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"image_1779028016148_7","type":"image","name":"Mail Open Icon.png Copy Copy","assetId":"upload_1779027861036_3","asset":"assets/mail-open-icon.webp","x":130,"y":720,"width":72,"height":135,"rotation":0,"opacity":1,"zIndex":210,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"text_1779028044136_8","type":"text","name":"Mail Message Content Copy Copy","text":"Mail Message Header\n\n","x":210,"y":635,"width":137,"height":87,"rotation":0,"opacity":1,"zIndex":220,"visible":true,"locked":true,"fontKey":"astra","fontSize":21,"color":"#2cff6a","align":"left","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1779029130696_10","type":"text","name":"Mail Message Content Copy Copy Copy","text":"Mail Message Header\n\n","x":210,"y":745,"width":137,"height":87,"rotation":0,"opacity":1,"zIndex":230,"visible":true,"locked":false,"fontKey":"astra","fontSize":21,"color":"#2cff6a","align":"left","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1779029201147_12","type":"text","name":"Mail Message Content Copy Copy Copy Copy","text":"Mail Message Header\n\n","x":210,"y":855,"width":137,"height":87,"rotation":0,"opacity":1,"zIndex":240,"visible":true,"locked":false,"fontKey":"astra","fontSize":21,"color":"#2cff6a","align":"left","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"image_1779029232096_13","type":"image","name":"Mail Open Icon.png Copy Copy Copy","assetId":"upload_1779027861036_3","asset":"assets/mail-open-icon.webp","x":130,"y":830,"width":72,"height":135,"rotation":0,"opacity":1,"zIndex":250,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"image_1779029257179_14","type":"image","name":"Mail Open Icon.png Copy Copy Copy Copy","assetId":"upload_1779027861036_3","asset":"assets/mail-open-icon.webp","x":130,"y":940,"width":72,"height":135,"rotation":0,"opacity":1,"zIndex":260,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"image_1779029283113_15","type":"image","name":"Mail Open Icon.png Copy Copy Copy Copy Copy","assetId":"upload_1779027861036_3","asset":"assets/mail-open-icon.webp","x":130,"y":1050,"width":72,"height":135,"rotation":0,"opacity":1,"zIndex":270,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"image_1779029328446_16","type":"image","name":"Mail Open Icon.png Copy Copy Copy Copy Copy Copy","assetId":"upload_1779027861036_3","asset":"assets/mail-open-icon.webp","x":130,"y":1160,"width":72,"height":135,"rotation":0,"opacity":1,"zIndex":280,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"text_1779029374349_17","type":"text","name":"Mail Message Content Copy Copy Copy Copy Copy","text":"Mail Message Header\n\n","x":215,"y":965,"width":137,"height":87,"rotation":0,"opacity":1,"zIndex":290,"visible":true,"locked":false,"fontKey":"astra","fontSize":21,"color":"#2cff6a","align":"left","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1779029375780_18","type":"text","name":"Mail Message Content Copy Copy Copy Copy Copy Copy","text":"Mail Message Header\n\n","x":220,"y":1076,"width":137,"height":87,"rotation":0,"opacity":1,"zIndex":300,"visible":true,"locked":false,"fontKey":"astra","fontSize":21,"color":"#2cff6a","align":"left","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1779029376280_19","type":"text","name":"Mail Message 7","text":"Mail Message Header\n\n","x":220,"y":1185,"width":137,"height":87,"rotation":0,"opacity":1,"zIndex":310,"visible":true,"locked":true,"fontKey":"astra","fontSize":21,"color":"#2cff6a","align":"left","glow":true,"lineHeight":1.15,"letterSpacing":0.05}]},"scanner":{"name":"Scanner","layers":[{"id":"img_1778847986783_58","type":"image","name":"RB LOWECASE LOGO R","assetId":"RB_LOWECASE_LOGO_R","asset":"assets/rb-logo.webp","x":45,"y":45,"width":200,"height":80,"rotation":0,"opacity":1,"zIndex":110,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"text_1778848160834_60","type":"text","name":"ANOMALY NAME","text":"ANOMALY NAME","x":251,"y":385,"width":592,"height":93,"rotation":0,"opacity":1,"zIndex":130,"visible":true,"locked":true,"fontKey":"astra","fontSize":70,"color":"#2cff6a","align":"center","glow":false,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1778848269020_61","type":"text","name":"Anomaly Info 1","text":"Anomaly \nInfo 1","x":220,"y":1322,"width":647,"height":93,"rotation":0,"opacity":1,"zIndex":140,"visible":true,"locked":true,"fontKey":"astra","fontSize":34,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1778848324386_62","type":"text","name":"Anomaly Info 2","text":"Anomaly \nInfo 2","x":220,"y":1473,"width":647,"height":93,"rotation":0,"opacity":1,"zIndex":150,"visible":true,"locked":true,"fontKey":"astra","fontSize":34,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1778848341486_63","type":"text","name":"Anomaly Info 3","text":"Anomaly \nInfo 3","x":220,"y":1623,"width":647,"height":93,"rotation":0,"opacity":1,"zIndex":160,"visible":true,"locked":true,"fontKey":"astra","fontSize":34,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"img_1779108075232_25","type":"image","name":"Background UI.png","assetId":"upload_1778956403772_1","asset":"assets/background-ui.webp","x":-3,"y":-3,"width":1084,"height":1925,"rotation":0,"opacity":1,"zIndex":-30,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1779112372030_37","type":"image","name":"Background UI Back Button.png","assetId":"upload_1779111968841_32","asset":"assets/background-ui-back-button.webp","x":825,"y":45,"width":200,"height":80,"rotation":0,"opacity":1,"zIndex":170,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1779112428464_38","type":"image","name":"specimen_ui.png","assetId":"upload_1779111968825_30","asset":"assets/specimen-ui.webp","x":36,"y":223,"width":1016,"height":1676,"rotation":0,"opacity":1,"zIndex":180,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1779113150756_56","type":"image","name":"unknown_anomaly_real_transparent.png","assetId":"upload_1779112846562_40","asset":"assets/unknown-anomaly.webp","x":163,"y":510,"width":756,"height":756,"rotation":0,"opacity":1,"zIndex":190,"visible":true,"locked":false,"fit":"contain","alpha":true}]},"dataLog":{"name":"Data Log","layers":[{"id":"img_1779108671271_29","type":"image","name":"Background UI.png","assetId":"upload_1778956403772_1","asset":"assets/background-ui.webp","x":-3,"y":-3,"width":1084,"height":1925,"rotation":0,"opacity":1,"zIndex":-20,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1779111971370_33","type":"image","name":"Background UI Back Button.png","assetId":"upload_1779111968841_32","asset":"assets/background-ui-back-button.webp","x":825,"y":45,"width":200,"height":80,"rotation":0,"opacity":1,"zIndex":110,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1779112239472_35","type":"image","name":"RB LOWECASE LOGO R","assetId":"RB_LOWECASE_LOGO_R","asset":"assets/rb-logo.webp","x":45,"y":45,"width":200,"height":80,"rotation":0,"opacity":1,"zIndex":130,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1779112297205_36","type":"image","name":"Data Log UI.png","assetId":"upload_1779111968836_31","asset":"assets/data-log-ui.webp","x":112,"y":305,"width":862,"height":1426,"rotation":0,"opacity":1,"zIndex":-10,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"image_1779112869136_43","type":"image","name":"unknown_anomaly_real_transparent.png Copy Copy","assetId":"upload_1779112846562_40","asset":"assets/unknown-anomaly.webp","x":243,"y":881,"width":123,"height":223,"rotation":0,"opacity":1,"zIndex":160,"visible":true,"locked":false,"fit":"contain","alpha":true},{"id":"image_1779112883025_44","type":"image","name":"unknown_anomaly_real_transparent.png Copy Copy Copy","assetId":"upload_1779112846562_40","asset":"assets/unknown-anomaly.webp","x":246,"y":1492,"width":123,"height":223,"rotation":0,"opacity":1,"zIndex":170,"visible":true,"locked":false,"fit":"contain","alpha":true},{"id":"image_1779112883470_45","type":"image","name":"unknown_anomaly_real_transparent.png Copy Copy Copy Copy","assetId":"upload_1779112846562_40","asset":"assets/unknown-anomaly.webp","x":246,"y":1289,"width":123,"height":223,"rotation":0,"opacity":1,"zIndex":180,"visible":true,"locked":false,"fit":"contain","alpha":true},{"id":"image_1779112883936_46","type":"image","name":"unknown_anomaly_real_transparent.png Copy Copy Copy Copy Copy","assetId":"upload_1779112846562_40","asset":"assets/unknown-anomaly.webp","x":245,"y":1081,"width":123,"height":223,"rotation":0,"opacity":1,"zIndex":190,"visible":true,"locked":false,"fit":"contain","alpha":true},{"id":"image_1779112884376_47","type":"image","name":"unknown_anomaly_real_transparent.png Copy Copy Copy Copy Copy Copy","assetId":"upload_1779112846562_40","asset":"assets/unknown-anomaly.webp","x":246,"y":679,"width":123,"height":223,"rotation":0,"opacity":1,"zIndex":200,"visible":true,"locked":false,"fit":"contain","alpha":true},{"id":"image_1779112884804_48","type":"image","name":"unknown_anomaly_real_transparent.png Copy Copy Copy Copy Copy Copy Copy","assetId":"upload_1779112846562_40","asset":"assets/unknown-anomaly.webp","x":246,"y":471,"width":123,"height":223,"rotation":0,"opacity":1,"zIndex":210,"visible":true,"locked":false,"fit":"contain","alpha":true},{"id":"text_1779112913786_49","type":"text","name":"Anomaly 1","text":"Summary of Anomaly\n","x":426,"y":540,"width":404,"height":102,"rotation":0,"opacity":1,"zIndex":220,"visible":true,"locked":true,"fontKey":"astra","fontSize":40,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1779112974936_50","type":"text","name":"Anomaly 2","text":"Summary of Anomaly\n","x":426,"y":741,"width":404,"height":102,"rotation":0,"opacity":1,"zIndex":230,"visible":true,"locked":true,"fontKey":"astra","fontSize":40,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1779113008036_51","type":"text","name":"Anomaly 3","text":"Summary of Anomaly\n","x":426,"y":951,"width":404,"height":102,"rotation":0,"opacity":1,"zIndex":240,"visible":true,"locked":true,"fontKey":"astra","fontSize":40,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1779113051701_52","type":"text","name":"Anomaly 4","text":"Summary of Anomaly\n","x":426,"y":1155,"width":404,"height":102,"rotation":0,"opacity":1,"zIndex":250,"visible":true,"locked":true,"fontKey":"astra","fontSize":40,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1779113074390_53","type":"text","name":"Anomaly 5","text":"Summary of Anomaly\n","x":426,"y":1359,"width":404,"height":102,"rotation":0,"opacity":1,"zIndex":260,"visible":true,"locked":true,"fontKey":"astra","fontSize":40,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1779113079503_54","type":"text","name":"Anomaly 5","text":"Summary of Anomaly\n","x":426,"y":1359,"width":404,"height":102,"rotation":0,"opacity":1,"zIndex":260,"visible":true,"locked":true,"fontKey":"astra","fontSize":40,"color":"#2cff6a","align":"center","glow":false,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1779113110269_55","type":"text","name":"Anomaly 6","text":"Summary of Anomaly\n","x":426,"y":1560,"width":404,"height":102,"rotation":0,"opacity":1,"zIndex":270,"visible":true,"locked":false,"fontKey":"astra","fontSize":40,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05}]},"anomalyDetail":{"name":"Anomaly Detail","layers":[{"id":"img_1778848605255_67","type":"image","name":"RB LOWECASE LOGO R","assetId":"RB_LOWECASE_LOGO_R","asset":"assets/rb-logo.webp","x":45,"y":45,"width":200,"height":80,"rotation":0,"opacity":1,"zIndex":110,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"text_1778853710335_70","type":"text","name":"Data Found","text":"DATA FOUND","x":349,"y":493,"width":390,"height":80,"rotation":0,"opacity":1,"zIndex":130,"visible":true,"locked":true,"fontKey":"astra","fontSize":44,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1778853818017_71","type":"text","name":"Text Layer","text":"AIM SCANNER \n\n\nAT ANOMALY","x":279,"y":1397,"width":532,"height":211,"rotation":0,"opacity":1,"zIndex":140,"visible":true,"locked":true,"fontKey":"astra","fontSize":45,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"img_1779100607767_20","type":"image","name":"Background UI.png","assetId":"upload_1778956403772_1","asset":"assets/background-ui.webp","x":-3,"y":-3,"width":1084,"height":1925,"rotation":0,"opacity":1,"zIndex":-50,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1779112613925_39","type":"image","name":"Background UI Back Button.png","assetId":"upload_1779111968841_32","asset":"assets/background-ui-back-button.webp","x":825,"y":45,"width":200,"height":80,"rotation":0,"opacity":1,"zIndex":150,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"area_1779121123238_62","type":"placeholder","name":"Camera Scanner","label":"Camera Scanner Area","x":243,"y":720,"width":600,"height":612,"rotation":0,"opacity":0.45,"zIndex":170,"visible":true,"locked":false,"borderColor":"#2cff6a","fillColor":"rgba(44,255,106,.08)"},{"id":"img_1779121212390_63","type":"image","name":"Scanner_ui.png","assetId":"upload_1779107948446_23","asset":"assets/scanner-ui.webp","x":45,"y":307,"width":996,"height":1446,"rotation":0,"opacity":1,"zIndex":180,"visible":true,"locked":true,"fit":"contain","alpha":true}]},"map":{"name":"Map","layers":[{"id":"img_1779120883952_58","type":"image","name":"Background UI Back Button.png","assetId":"upload_1779111968841_32","asset":"assets/background-ui-back-button.webp","x":825,"y":45,"width":200,"height":80,"rotation":0,"opacity":1,"zIndex":100,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1779120887790_59","type":"image","name":"Background UI.png","assetId":"upload_1778956403772_1","asset":"assets/background-ui.webp","x":-3,"y":-3,"width":1084,"height":1925,"rotation":0,"opacity":1,"zIndex":-10,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1779120894872_60","type":"image","name":"RB LOWECASE LOGO R","assetId":"RB_LOWECASE_LOGO_R","asset":"assets/rb-logo.webp","x":45,"y":45,"width":200,"height":80,"rotation":0,"opacity":1,"zIndex":120,"visible":true,"locked":true,"fit":"contain","alpha":true}]}},"exportedAt":"2026-05-18T17:08:00.344Z","note":"Asset dimensions are layout-optimised. Use x/y/width/height/rotation/zIndex values in final app."};
-const EMBEDDED_GAME = {"planet":"Unknown Graphite Exoplanet (UK.G.E.)","motto":"Contain. Control. Consider.","youtube":"https://www.youtube.com/playlist?list=PLWh6zjkuSLMD8saDiL2UjJOzB-M_i8Oms","markers":["ASTRA:UKGE:ANOMALY-01","ASTRA:UKGE:ANOMALY-02","ASTRA:UKGE:ANOMALY-03","ASTRA:UKGE:ANOMALY-04","ASTRA:UKGE:ANOMALY-05","ASTRA:UKGE:ANOMALY-06"],"anomalies":[{"id":"cyan-trackway","marker":"ASTRA:UKGE:ANOMALY-01","name":"TRACKWAY IMPRESSION","type":"Fauna trace / movement evidence","venue":"Astra HQ","asset":"assets/anomaly-trackway-loop-anim-v3.webp","colour":"Cyan","glow":{"base":"#2EDCFF","soft":"rgba(46,220,255,0.38)","medium":"rgba(46,220,255,0.78)","strong":"rgba(46,220,255,0.95)"},"info":["Fossilised pressure mark still emits low residual energy ripples.","Pattern suggests a heavy native organism with deliberate gait control.","Residual glow indicates the ground was chemically altered by contact."],"summary":"Fossilised pressure mark emits low residual energy ripples.","header":"FIELD REPORT: TRACKWAY IMPRESSION","body":"Agent,\n\nScan received.\n\nThe Trackway Impression is more than a simple footprint. Residual energy is still moving through the compressed surface, suggesting the creature that made it actively altered the terrain as it passed.\n\nThis is a very promising sign. UKGE supports mobile native life, and that life appears strong, deliberate, and biologically active. Continue the survey.\n\n— General Starguardian, Director of ASTRA"},{"id":"magenta-fungal-bloom","marker":"ASTRA:UKGE:ANOMALY-02","name":"SPORE-CROWN BLOOM","type":"Fungus / airborne biological hazard","venue":"Venue 2","asset":"assets/anomaly-spore-crown-loop-anim-v3.webp","colour":"Magenta","glow":{"base":"#FF3ADF","soft":"rgba(255,58,223,0.38)","medium":"rgba(255,58,223,0.78)","strong":"rgba(255,58,223,0.95)"},"info":["Cluster vents spores in timed biological cycles.","Crown-like growths appear to feed on mineral-rich surface deposits.","Air around the bloom should be treated as unsafe without filtration."],"summary":"Cluster vents spores in timed biological cycles.","header":"FIELD REPORT: SPORE-CROWN BLOOM","body":"Agent,\n\nScan received.\n\nThe Spore-Crown Bloom is venting material in regular biological cycles, showing that UKGE flora is not dormant but actively growing, reacting, and reproducing.\n\nThis is another strong indicator that the planet can support complex thriving life. Maintain caution near airborne matter, and continue scanning.\n\n— General Starguardian, Director of ASTRA"},{"id":"purple-liquid-basin","marker":"ASTRA:UKGE:ANOMALY-03","name":"RESONANT LIQUID BASIN","type":"Liquid source / chemical reservoir","venue":"Venue 5","asset":"assets/anomaly-resonant-liquid-basin-loop-anim-v3.webp","colour":"Purple","glow":{"base":"#A767FF","soft":"rgba(167,103,255,0.38)","medium":"rgba(167,103,255,0.78)","strong":"rgba(167,103,255,0.95)"},"info":["Contained liquid shows active rippling without external disturbance.","Fluid sample has unknown mineral, organic, or reactive contamination.","Liquid confirms surface fluid presence but must be treated as non-potable."],"summary":"Contained liquid ripples without external disturbance.","header":"FIELD REPORT: RESONANT LIQUID BASIN","body":"Agent,\n\nScan received.\n\nThe Resonant Liquid Basin confirms exposed fluid on UKGE. The surface remains active without visible contact, suggesting a highly unusual but exciting chemical or biological process.\n\nIt is not yet authorised for direct use, but it is a very encouraging sign that UKGE supports dynamic surface resources. Continue scanning.\n\n— General Starguardian, Director of ASTRA"},{"id":"lime-gas-vent","marker":"ASTRA:UKGE:ANOMALY-04","name":"PRESSURE GAS VENT","type":"Atmospheric / geological vent","venue":"Venue 3","asset":"assets/anomaly-pressure-gas-vent-loop-anim-v3.webp","colour":"Lime","glow":{"base":"#8FFF38","soft":"rgba(143,255,56,0.38)","medium":"rgba(143,255,56,0.78)","strong":"rgba(143,255,56,0.95)"},"info":["Vent releases luminous vapour from a sealed surface fracture.","Gas plume movement suggests continuing pressure beneath the crust.","Atmospheric readings may fluctuate near active vents and fissures."],"summary":"Vent releases luminous vapour from a sealed surface fracture.","header":"FIELD REPORT: PRESSURE GAS VENT","body":"Agent,\n\nScan received.\n\nThe Pressure Gas Vent confirms that UKGE remains geologically active. Movement under the crust suggests an energetic world that is still shifting, venting, and renewing itself.\n\nThat level of activity makes UKGE scientifically exciting and potentially very rich in future discoveries. Continue the survey.\n\n— General Starguardian, Director of ASTRA"},{"id":"gold-sap-stump","marker":"ASTRA:UKGE:ANOMALY-05","name":"LUMINOUS SAP STUMP","type":"Flora residue / organic secretion","venue":"Venue 6","asset":"assets/anomaly-luminous-sap-stump-loop-anim-v3.webp","colour":"Gold","glow":{"base":"#FFD84A","soft":"rgba(255,216,74,0.38)","medium":"rgba(255,216,74,0.78)","strong":"rgba(255,216,74,0.95)"},"info":["Severed organic stump continues to exude luminous sap.","Secretion movement suggests the tissue remains biologically active.","May indicate regenerative flora or a defensive chemical response."],"summary":"Severed organic stump continues to exude luminous sap.","header":"FIELD REPORT: LUMINOUS SAP STUMP","body":"Agent,\n\nScan received.\n\nThe Luminous Sap Stump continues to exude material despite visible damage, suggesting regeneration, resilience, or a larger active system beneath the surface.\n\nThis is another excellent sign that UKGE supports vigorous, adaptable plant life. Continue the survey.\n\n— General Starguardian, Director of ASTRA"},{"id":"orange-geode-core","marker":"ASTRA:UKGE:ANOMALY-06","name":"EMBERHEART GEODE","type":"Mineral / energy-reactive crystal","venue":"Venue 4","asset":"assets/anomaly-emberheart-geode-loop-anim-v3.webp","colour":"Orange","glow":{"base":"#FF9C2E","soft":"rgba(255,156,46,0.38)","medium":"rgba(255,156,46,0.78)","strong":"rgba(255,156,46,0.95)"},"info":["Crystalline formation refracts a warm internal energy pulse.","Structure appears stable while storing measurable energy in layers.","Material may be useful for shielding, signal focus, or power storage."],"summary":"Crystalline formation refracts a warm internal energy pulse.","header":"FIELD REPORT: EMBERHEART GEODE","body":"Agent,\n\nScan received.\n\nThe Emberheart Geode is storing and refracting energy through layered crystal growth. This may be one of UKGE's most valuable natural resources.\n\nIf this material can be understood and harnessed, it could offer real scientific and practical value. Continue the anomaly sweep.\n\n— General Starguardian, Director of ASTRA"}],"missionBrief":{"id":"mission-brief","title":"MISSION BRIEF: UKGE SURVEY","body":"Agent,\n\nASTRA has detected six anomaly signatures across Unknown Graphite Exoplanet (UK.G.E.).\n\nCurrent readings suggest active liquid, mineral energy storage, biological growth, atmospheric venting, organic secretion, and evidence of mobile native life.\n\nUse your field scanner to locate and scan each anomaly marker. Each confirmed scan will update your Data Log and send a field report to this inbox.\n\nUKGE is already showing strong signs of being a fascinating and highly promising world. Gather what you can, explore what you can, and continue the survey for as long as your mission window allows.\n\n— General Starguardian, Director of ASTRA"},"fiveScanMessage":{"id":"mission-status-5","title":"MISSION STATUS UPDATE","body":"Agent,\n\nASTRA has received enough anomaly data to establish a strong UKGE survey profile.\n\nThe findings are highly encouraging. UKGE is biologically active, geologically lively, chemically diverse, and full of promising signs for thriving life and valuable discovery.\n\nYou are encouraged to continue exploring UKGE and all it has to offer for as long as time allows. If you wish, you may also return to ASTRA HQ at the Roll Britannia stand to collect any physical reward you have earned so far.\n\n— General Starguardian, Director of ASTRA"},"sixScanMessage":{"id":"mission-complete-6","title":"MISSION COMPLETE","baseBody":"Agent,\n\nASTRA confirms that all six UKGE anomaly signatures have been documented.\n\nThe final findings are extremely positive. UKGE appears to be a vibrant world with active geology, thriving biological processes, unusual liquids, valuable mineral formations, and strong evidence that life can flourish here.\n\nThis is a fantastic place for future exploration. You are encouraged to keep exploring UKGE and all it has to offer for as long as you have time available.\n\nReturn to ASTRA HQ at the Roll Britannia stand to collect any physical rewards you have earned.","endings":{"emailPrizeUpdates":"Your prize draw details are logged. ASTRA will contact you by email if you are successful in the Special Agent's Draw, and Roll Britannia may also contact you about future ASTRA missions.","emailPrize":"Your prize draw details are logged. ASTRA will contact you by email if you are successful in the Special Agent's Draw.","emailNoPrize":"Your contact details are saved. If you would also like to enter the Special Agent's Draw, open Agent Profile, tick the prize draw box, and save your details.","noEmail":"If you want ASTRA to contact you for the Special Agent's Draw, open Agent Profile, enter your email address, tick the prize draw box, and save your details."},"signoff":"— General Starguardian, Director of ASTRA"},"editingGuide":{"purpose":"Edit this file to change app wording. Text in this file is pulled into the game automatically.","important":"Do not change ids, marker payloads, asset paths, or object key names unless you also update the app logic.","safeToEdit":["missionBrief.title","missionBrief.body","anomalies[].name","anomalies[].info","anomalies[].summary","anomalies[].header","anomalies[].body","fiveScanMessage","sixScanMessage","uiText","anomalies[].colour","anomalies[].glow"],"markerMappingLocked":{"ASTRA:UKGE:ANOMALY-01":"TRACKWAY IMPRESSION","ASTRA:UKGE:ANOMALY-02":"SPORE-CROWN BLOOM","ASTRA:UKGE:ANOMALY-03":"RESONANT LIQUID BASIN","ASTRA:UKGE:ANOMALY-04":"PRESSURE GAS VENT","ASTRA:UKGE:ANOMALY-05":"LUMINOUS SAP STUMP","ASTRA:UKGE:ANOMALY-06":"EMBERHEART GEODE"}},"uiText":{"scannerIdleWord":"SCANNING","scannerDataFound":"DATA FOUND","scannerInstruction":"AIM SCANNER\n\n\nAT ANOMALY","unresolvedSignalTitle":"UNRESOLVED SIGNAL","unresolvedSignalDescription":"Scan anomaly marker to reveal classification and field data.","mapComingSoon":"COMING SOON","simulateScanButton":"SIMULATE SCAN","astraAdventuresOpening":"ASTRA ADVENTURES LINK OPENING","profile":{"title":"AGENT PROFILE","agentNameLabel":"AGENT NAME","emailLabel":"EMAIL ADDRESS","prizeDrawLabel":"ENTER ME INTO THE ASTRA PRIZE DRAW IF I COMPLETE THE FULL ANOMALY SURVEY","updatesLabel":"SUBSCRIBE ME TO ROLL BRITANNIA / ASTRA FUTURE MISSION UPDATES","saveButton":"SAVE PROFILE"},"popups":{"newMessage":"NEW MESSAGE RECEIVED","profileSaved":"PROFILE SAVED","markerAlreadyLogged":"MARKER ALREADY LOGGED","noUnresolvedSignals":"NO UNRESOLVED SIGNALS REMAIN"}}};
+const EMBEDDED_LAYOUT = {"project":"astra-field-terminal-layout","stage":{"width":1080,"height":1920},"activePage":"home","pages":{"home":{"name":"Home Terminal","layers":[{"id":"img_1778956425699_2","type":"image","name":"Background UI.png","assetId":"upload_1778956403772_1","asset":"assets/background-ui.webp","x":-3,"y":-3,"width":1084,"height":1925,"rotation":0,"opacity":1,"zIndex":-20,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1778812650015_8","type":"image","name":"futuristic sci fi scanner interface panel","assetId":"futuristic_sci_fi_scanner_interface_panel","asset":"assets/scanner-button.webp","x":319,"y":275,"width":471,"height":110,"rotation":0,"opacity":1,"zIndex":10,"visible":true,"locked":false,"fit":"contain","alpha":true},{"id":"img_1778812651099_9","type":"image","name":"map vertical transparent","assetId":"map_vertical_transparent","asset":"assets/map-vertical.webp","x":68,"y":685,"width":122,"height":455,"rotation":0,"opacity":1,"zIndex":20,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1778812652000_10","type":"image","name":"inbox vertical transparent","assetId":"inbox_vertical_transparent","asset":"assets/inbox-vertical.webp","x":894,"y":699,"width":122,"height":425,"rotation":0,"opacity":1,"zIndex":30,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1778812680450_11","type":"image","name":"futuristic data log ui panel","assetId":"futuristic_data_log_ui_panel","asset":"assets/data-log-button.webp","x":262,"y":1721,"width":558,"height":161,"rotation":0,"opacity":1,"zIndex":40,"visible":true,"locked":false,"fit":"contain","alpha":true},{"id":"img_1778813085846_24","type":"image","name":"signal core radar transparent","assetId":"signal_core_radar_transparent","asset":"assets/home-screen-anomaly-tracker.webp","x":280,"y":855,"width":540,"height":597,"rotation":-60,"opacity":1,"zIndex":60,"visible":true,"locked":false,"fit":"contain","alpha":true},{"id":"img_1778813068385_23","type":"image","name":"astronaut profile icon transparent","assetId":"astronaut_profile_icon_transparent","asset":"assets/astronaut-profile-icon.webp","x":189,"y":1528,"width":186,"height":174,"rotation":0,"opacity":1,"zIndex":80,"visible":true,"locked":false,"fit":"contain","alpha":true},{"id":"astra_header_panel_right","type":"image","name":"Header Blank Arrow Panel Right","assetId":"astra_header_panel_right","asset":"assets/panel-right.webp","x":44,"y":39,"width":260,"height":92,"rotation":0,"opacity":1,"zIndex":104,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1778813183493_26","type":"image","name":"RB LOWECASE LOGO R","assetId":"RB_LOWECASE_LOGO_R","asset":"assets/rb-logo.webp","x":78,"y":44,"width":173,"height":73,"rotation":0,"opacity":1,"zIndex":130,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"astra_header_panel_left","type":"image","name":"Header Blank Arrow Panel Left","assetId":"astra_header_panel_left","asset":"assets/panel-left.webp","x":782,"y":39,"width":260,"height":92,"rotation":0,"opacity":1,"zIndex":138,"visible":true,"locked":true,"fit":"contain","alpha":true}]},"inbox":{"name":"Inbox / Messages","layers":[{"id":"img_1778813392603_29","type":"image","name":"Mail UI","assetId":"futuristic_cyberpunk_ui_panel_design","asset":"assets/mail-ui.webp","x":45,"y":216,"width":991,"height":1409,"rotation":0,"opacity":1,"zIndex":-10,"visible":true,"locked":true,"fit":"contain","alpha":false},{"id":"text_1778815996491_41","type":"text","name":"MAIL MESSAGE HEADER","text":"MAIL MESSAGE HEADER\n\n","x":406,"y":490,"width":550,"height":66,"rotation":0,"opacity":1,"zIndex":150,"visible":true,"locked":false,"fontKey":"astra","fontSize":44,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1778816071269_42","type":"text","name":"Mail Message Content","text":"Mail Message Content\n\n","x":412,"y":568,"width":519,"height":831,"rotation":0,"opacity":1,"zIndex":150,"visible":true,"locked":true,"fontKey":"astra","fontSize":36,"color":"#2cff6a","align":"left","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1778816152391_43","type":"text","name":"Close Button","text":"x","x":926,"y":335,"width":60,"height":93,"rotation":0,"opacity":1,"zIndex":170,"visible":true,"locked":false,"fontKey":"astra","fontSize":65,"color":"#2edcff","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"img_1779027862465_4","type":"image","name":"Mail Open Icon.png","assetId":"upload_1779027861036_3","asset":"assets/mail-open-icon.webp","x":130,"y":500,"width":72,"height":135,"rotation":0,"opacity":1,"zIndex":180,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"text_1779027892348_5","type":"text","name":"Mail Message Content Copy","text":"Mail Message Header\n\n","x":210,"y":525,"width":137,"height":87,"rotation":0,"opacity":1,"zIndex":190,"visible":true,"locked":true,"fontKey":"astra","fontSize":21,"color":"#2cff6a","align":"left","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"image_1779027955247_6","type":"image","name":"Mail Open Icon.png Copy","assetId":"upload_1779027861036_3","asset":"assets/mail-open-icon.webp","x":130,"y":610,"width":72,"height":135,"rotation":0,"opacity":1,"zIndex":200,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"image_1779028016148_7","type":"image","name":"Mail Open Icon.png Copy Copy","assetId":"upload_1779027861036_3","asset":"assets/mail-open-icon.webp","x":130,"y":720,"width":72,"height":135,"rotation":0,"opacity":1,"zIndex":210,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"text_1779028044136_8","type":"text","name":"Mail Message Content Copy Copy","text":"Mail Message Header\n\n","x":210,"y":635,"width":137,"height":87,"rotation":0,"opacity":1,"zIndex":220,"visible":true,"locked":true,"fontKey":"astra","fontSize":21,"color":"#2cff6a","align":"left","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1779029130696_10","type":"text","name":"Mail Message Content Copy Copy Copy","text":"Mail Message Header\n\n","x":210,"y":745,"width":137,"height":87,"rotation":0,"opacity":1,"zIndex":230,"visible":true,"locked":false,"fontKey":"astra","fontSize":21,"color":"#2cff6a","align":"left","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1779029201147_12","type":"text","name":"Mail Message Content Copy Copy Copy Copy","text":"Mail Message Header\n\n","x":210,"y":855,"width":137,"height":87,"rotation":0,"opacity":1,"zIndex":240,"visible":true,"locked":false,"fontKey":"astra","fontSize":21,"color":"#2cff6a","align":"left","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"image_1779029232096_13","type":"image","name":"Mail Open Icon.png Copy Copy Copy","assetId":"upload_1779027861036_3","asset":"assets/mail-open-icon.webp","x":130,"y":830,"width":72,"height":135,"rotation":0,"opacity":1,"zIndex":250,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"image_1779029257179_14","type":"image","name":"Mail Open Icon.png Copy Copy Copy Copy","assetId":"upload_1779027861036_3","asset":"assets/mail-open-icon.webp","x":130,"y":940,"width":72,"height":135,"rotation":0,"opacity":1,"zIndex":260,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"image_1779029283113_15","type":"image","name":"Mail Open Icon.png Copy Copy Copy Copy Copy","assetId":"upload_1779027861036_3","asset":"assets/mail-open-icon.webp","x":130,"y":1050,"width":72,"height":135,"rotation":0,"opacity":1,"zIndex":270,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"image_1779029328446_16","type":"image","name":"Mail Open Icon.png Copy Copy Copy Copy Copy Copy","assetId":"upload_1779027861036_3","asset":"assets/mail-open-icon.webp","x":130,"y":1160,"width":72,"height":135,"rotation":0,"opacity":1,"zIndex":280,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"text_1779029374349_17","type":"text","name":"Mail Message Content Copy Copy Copy Copy Copy","text":"Mail Message Header\n\n","x":215,"y":965,"width":137,"height":87,"rotation":0,"opacity":1,"zIndex":290,"visible":true,"locked":false,"fontKey":"astra","fontSize":21,"color":"#2cff6a","align":"left","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1779029375780_18","type":"text","name":"Mail Message Content Copy Copy Copy Copy Copy Copy","text":"Mail Message Header\n\n","x":220,"y":1076,"width":137,"height":87,"rotation":0,"opacity":1,"zIndex":300,"visible":true,"locked":false,"fontKey":"astra","fontSize":21,"color":"#2cff6a","align":"left","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1779029376280_19","type":"text","name":"Mail Message 7","text":"Mail Message Header\n\n","x":220,"y":1185,"width":137,"height":87,"rotation":0,"opacity":1,"zIndex":310,"visible":true,"locked":true,"fontKey":"astra","fontSize":21,"color":"#2cff6a","align":"left","glow":true,"lineHeight":1.15,"letterSpacing":0.05}]},"scanner":{"name":"Scanner","layers":[{"id":"img_1779108075232_25","type":"image","name":"Background UI.png","assetId":"upload_1778956403772_1","asset":"assets/background-ui.webp","x":-3,"y":-3,"width":1084,"height":1925,"rotation":0,"opacity":1,"zIndex":-30,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"astra_header_panel_right","type":"image","name":"Header Blank Arrow Panel Right","assetId":"astra_header_panel_right","asset":"assets/panel-right.webp","x":44,"y":39,"width":260,"height":92,"rotation":0,"opacity":1,"zIndex":104,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1778847986783_58","type":"image","name":"RB LOWECASE LOGO R","assetId":"RB_LOWECASE_LOGO_R","asset":"assets/rb-logo.webp","x":78,"y":44,"width":173,"height":73,"rotation":0,"opacity":1,"zIndex":130,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"text_1778848160834_60","type":"text","name":"ANOMALY NAME","text":"ANOMALY NAME","x":251,"y":385,"width":592,"height":93,"rotation":0,"opacity":1,"zIndex":130,"visible":true,"locked":true,"fontKey":"astra","fontSize":70,"color":"#2cff6a","align":"center","glow":false,"lineHeight":1.15,"letterSpacing":0.05},{"id":"astra_header_panel_left","type":"image","name":"Header Blank Arrow Panel Left","assetId":"astra_header_panel_left","asset":"assets/panel-left.webp","x":782,"y":39,"width":260,"height":92,"rotation":0,"opacity":1,"zIndex":138,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1779112372030_37","type":"image","name":"Background UI Back Button.png","assetId":"upload_1779111968841_32","asset":"assets/background-ui-back-button.webp","x":782,"y":39,"width":260,"height":92,"rotation":0,"opacity":1,"zIndex":140,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"text_1778848269020_61","type":"text","name":"Anomaly Info 1","text":"Anomaly \nInfo 1","x":220,"y":1322,"width":647,"height":93,"rotation":0,"opacity":1,"zIndex":140,"visible":true,"locked":true,"fontKey":"astra","fontSize":34,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1778848324386_62","type":"text","name":"Anomaly Info 2","text":"Anomaly \nInfo 2","x":220,"y":1473,"width":647,"height":93,"rotation":0,"opacity":1,"zIndex":150,"visible":true,"locked":true,"fontKey":"astra","fontSize":34,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1778848341486_63","type":"text","name":"Anomaly Info 3","text":"Anomaly \nInfo 3","x":220,"y":1623,"width":647,"height":93,"rotation":0,"opacity":1,"zIndex":160,"visible":true,"locked":true,"fontKey":"astra","fontSize":34,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"img_1779112428464_38","type":"image","name":"specimen_ui.png","assetId":"upload_1779111968825_30","asset":"assets/specimen-ui.webp","x":36,"y":223,"width":1016,"height":1676,"rotation":0,"opacity":1,"zIndex":180,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1779113150756_56","type":"image","name":"unknown_anomaly_real_transparent.png","assetId":"upload_1779112846562_40","asset":"assets/unknown-anomaly.webp","x":163,"y":510,"width":756,"height":756,"rotation":0,"opacity":1,"zIndex":190,"visible":true,"locked":false,"fit":"contain","alpha":true}]},"dataLog":{"name":"Data Log","layers":[{"id":"img_1779108671271_29","type":"image","name":"Background UI.png","assetId":"upload_1778956403772_1","asset":"assets/background-ui.webp","x":-3,"y":-3,"width":1084,"height":1925,"rotation":0,"opacity":1,"zIndex":-20,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1779112297205_36","type":"image","name":"Data Log UI.png","assetId":"upload_1779111968836_31","asset":"assets/data-log-ui.webp","x":112,"y":305,"width":862,"height":1426,"rotation":0,"opacity":1,"zIndex":-10,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"astra_header_panel_right","type":"image","name":"Header Blank Arrow Panel Right","assetId":"astra_header_panel_right","asset":"assets/panel-right.webp","x":44,"y":39,"width":260,"height":92,"rotation":0,"opacity":1,"zIndex":104,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1779112239472_35","type":"image","name":"RB LOWECASE LOGO R","assetId":"RB_LOWECASE_LOGO_R","asset":"assets/rb-logo.webp","x":78,"y":44,"width":173,"height":73,"rotation":0,"opacity":1,"zIndex":130,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"astra_header_panel_left","type":"image","name":"Header Blank Arrow Panel Left","assetId":"astra_header_panel_left","asset":"assets/panel-left.webp","x":782,"y":39,"width":260,"height":92,"rotation":0,"opacity":1,"zIndex":138,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1779111971370_33","type":"image","name":"Background UI Back Button.png","assetId":"upload_1779111968841_32","asset":"assets/background-ui-back-button.webp","x":782,"y":39,"width":260,"height":92,"rotation":0,"opacity":1,"zIndex":140,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"image_1779112869136_43","type":"image","name":"unknown_anomaly_real_transparent.png Copy Copy","assetId":"upload_1779112846562_40","asset":"assets/unknown-anomaly.webp","x":243,"y":881,"width":123,"height":223,"rotation":0,"opacity":1,"zIndex":160,"visible":true,"locked":false,"fit":"contain","alpha":true},{"id":"image_1779112883025_44","type":"image","name":"unknown_anomaly_real_transparent.png Copy Copy Copy","assetId":"upload_1779112846562_40","asset":"assets/unknown-anomaly.webp","x":246,"y":1492,"width":123,"height":223,"rotation":0,"opacity":1,"zIndex":170,"visible":true,"locked":false,"fit":"contain","alpha":true},{"id":"image_1779112883470_45","type":"image","name":"unknown_anomaly_real_transparent.png Copy Copy Copy Copy","assetId":"upload_1779112846562_40","asset":"assets/unknown-anomaly.webp","x":246,"y":1289,"width":123,"height":223,"rotation":0,"opacity":1,"zIndex":180,"visible":true,"locked":false,"fit":"contain","alpha":true},{"id":"image_1779112883936_46","type":"image","name":"unknown_anomaly_real_transparent.png Copy Copy Copy Copy Copy","assetId":"upload_1779112846562_40","asset":"assets/unknown-anomaly.webp","x":245,"y":1081,"width":123,"height":223,"rotation":0,"opacity":1,"zIndex":190,"visible":true,"locked":false,"fit":"contain","alpha":true},{"id":"image_1779112884376_47","type":"image","name":"unknown_anomaly_real_transparent.png Copy Copy Copy Copy Copy Copy","assetId":"upload_1779112846562_40","asset":"assets/unknown-anomaly.webp","x":246,"y":679,"width":123,"height":223,"rotation":0,"opacity":1,"zIndex":200,"visible":true,"locked":false,"fit":"contain","alpha":true},{"id":"image_1779112884804_48","type":"image","name":"unknown_anomaly_real_transparent.png Copy Copy Copy Copy Copy Copy Copy","assetId":"upload_1779112846562_40","asset":"assets/unknown-anomaly.webp","x":246,"y":471,"width":123,"height":223,"rotation":0,"opacity":1,"zIndex":210,"visible":true,"locked":false,"fit":"contain","alpha":true},{"id":"text_1779112913786_49","type":"text","name":"Anomaly 1","text":"Summary of Anomaly\n","x":426,"y":530,"width":404,"height":122,"rotation":0,"opacity":1,"zIndex":220,"visible":true,"locked":true,"fontKey":"astra","fontSize":40,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1779112974936_50","type":"text","name":"Anomaly 2","text":"Summary of Anomaly\n","x":426,"y":731,"width":404,"height":122,"rotation":0,"opacity":1,"zIndex":230,"visible":true,"locked":true,"fontKey":"astra","fontSize":40,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1779113008036_51","type":"text","name":"Anomaly 3","text":"Summary of Anomaly\n","x":426,"y":941,"width":404,"height":122,"rotation":0,"opacity":1,"zIndex":240,"visible":true,"locked":true,"fontKey":"astra","fontSize":40,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1779113051701_52","type":"text","name":"Anomaly 4","text":"Summary of Anomaly\n","x":426,"y":1145,"width":404,"height":122,"rotation":0,"opacity":1,"zIndex":250,"visible":true,"locked":true,"fontKey":"astra","fontSize":40,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1779113074390_53","type":"text","name":"Anomaly 5","text":"Summary of Anomaly\n","x":426,"y":1349,"width":404,"height":122,"rotation":0,"opacity":1,"zIndex":260,"visible":true,"locked":true,"fontKey":"astra","fontSize":40,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1779113079503_54","type":"text","name":"Anomaly 5","text":"Summary of Anomaly\n","x":426,"y":1349,"width":404,"height":122,"rotation":0,"opacity":1,"zIndex":260,"visible":true,"locked":true,"fontKey":"astra","fontSize":40,"color":"#2cff6a","align":"center","glow":false,"lineHeight":1.15,"letterSpacing":0.05},{"id":"text_1779113110269_55","type":"text","name":"Anomaly 6","text":"Summary of Anomaly\n","x":426,"y":1550,"width":404,"height":122,"rotation":0,"opacity":1,"zIndex":270,"visible":true,"locked":false,"fontKey":"astra","fontSize":40,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05}]},"anomalyDetail":{"name":"Anomaly Detail","layers":[{"id":"img_1779100607767_20","type":"image","name":"Background UI.png","assetId":"upload_1778956403772_1","asset":"assets/background-ui.webp","x":-3,"y":-3,"width":1084,"height":1925,"rotation":0,"opacity":1,"zIndex":-50,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"astra_header_panel_right","type":"image","name":"Header Blank Arrow Panel Right","assetId":"astra_header_panel_right","asset":"assets/panel-right.webp","x":44,"y":39,"width":260,"height":92,"rotation":0,"opacity":1,"zIndex":104,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1778848605255_67","type":"image","name":"RB LOWECASE LOGO R","assetId":"RB_LOWECASE_LOGO_R","asset":"assets/rb-logo.webp","x":78,"y":44,"width":173,"height":73,"rotation":0,"opacity":1,"zIndex":130,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"text_1778853710335_70","type":"text","name":"Data Found","text":"DATA FOUND","x":349,"y":493,"width":390,"height":80,"rotation":0,"opacity":1,"zIndex":130,"visible":true,"locked":true,"fontKey":"astra","fontSize":44,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"astra_header_panel_left","type":"image","name":"Header Blank Arrow Panel Left","assetId":"astra_header_panel_left","asset":"assets/panel-left.webp","x":782,"y":39,"width":260,"height":92,"rotation":0,"opacity":1,"zIndex":138,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1779112613925_39","type":"image","name":"Background UI Back Button.png","assetId":"upload_1779111968841_32","asset":"assets/background-ui-back-button.webp","x":782,"y":39,"width":260,"height":92,"rotation":0,"opacity":1,"zIndex":140,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"text_1778853818017_71","type":"text","name":"Text Layer","text":"AIM SCANNER \n\n\nAT ANOMALY","x":279,"y":1397,"width":532,"height":211,"rotation":0,"opacity":1,"zIndex":140,"visible":true,"locked":true,"fontKey":"astra","fontSize":45,"color":"#2cff6a","align":"center","glow":true,"lineHeight":1.15,"letterSpacing":0.05},{"id":"area_1779121123238_62","type":"placeholder","name":"Camera Scanner","label":"Camera Scanner Area","x":243,"y":720,"width":600,"height":612,"rotation":0,"opacity":0.45,"zIndex":170,"visible":true,"locked":false,"borderColor":"#2cff6a","fillColor":"rgba(44,255,106,.08)"},{"id":"img_1779121212390_63","type":"image","name":"Scanner_ui.png","assetId":"upload_1779107948446_23","asset":"assets/scanner-ui.webp","x":45,"y":307,"width":996,"height":1446,"rotation":0,"opacity":1,"zIndex":180,"visible":true,"locked":true,"fit":"contain","alpha":true}]},"map":{"name":"Map","layers":[{"id":"img_1779120887790_59","type":"image","name":"Background UI.png","assetId":"upload_1778956403772_1","asset":"assets/background-ui.webp","x":-3,"y":-3,"width":1084,"height":1925,"rotation":0,"opacity":1,"zIndex":-10,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"astra_header_panel_right","type":"image","name":"Header Blank Arrow Panel Right","assetId":"astra_header_panel_right","asset":"assets/panel-right.webp","x":44,"y":39,"width":260,"height":92,"rotation":0,"opacity":1,"zIndex":104,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1779120894872_60","type":"image","name":"RB LOWECASE LOGO R","assetId":"RB_LOWECASE_LOGO_R","asset":"assets/rb-logo.webp","x":78,"y":44,"width":173,"height":73,"rotation":0,"opacity":1,"zIndex":130,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"astra_header_panel_left","type":"image","name":"Header Blank Arrow Panel Left","assetId":"astra_header_panel_left","asset":"assets/panel-left.webp","x":782,"y":39,"width":260,"height":92,"rotation":0,"opacity":1,"zIndex":138,"visible":true,"locked":true,"fit":"contain","alpha":true},{"id":"img_1779120883952_58","type":"image","name":"Background UI Back Button.png","assetId":"upload_1779111968841_32","asset":"assets/background-ui-back-button.webp","x":782,"y":39,"width":260,"height":92,"rotation":0,"opacity":1,"zIndex":140,"visible":true,"locked":true,"fit":"contain","alpha":true}]}},"exportedAt":"2026-05-18T17:08:00.344Z","note":"Asset dimensions are layout-optimised. Use x/y/width/height/rotation/zIndex values in final app."};
+const EMBEDDED_GAME = {"planet":"the unknown graphite exoplanet (U.K.G.E.)","motto":"Contain. Control. Consider.","youtube":"https://www.youtube.com/playlist?list=PLWh6zjkuSLMD8saDiL2UjJOzB-M_i8Oms","markers":["ASTRA:UKGE:ANOMALY-01","ASTRA:UKGE:ANOMALY-02","ASTRA:UKGE:ANOMALY-03","ASTRA:UKGE:ANOMALY-04","ASTRA:UKGE:ANOMALY-05","ASTRA:UKGE:ANOMALY-06"],"anomalies":[{"id":"cyan-trackway","marker":"ASTRA:UKGE:ANOMALY-01","name":"TRACKWAY IMPRESSION","type":"Fauna trace / movement evidence","venue":"Astra HQ","asset":"assets/anomaly-trackway-loop-anim-v3.webp","colour":"Cyan","glow":{"base":"#2EDCFF","soft":"rgba(46,220,255,0.38)","medium":"rgba(46,220,255,0.78)","strong":"rgba(46,220,255,0.95)"},"info":["The mark holds pressure memory like the ground is trying to remember a visitor.","Stride spacing suggests intent, but no matching creature sits in ASTRA records.","A faint afterglow trails the print; Valbury sand never behaved this politely."],"summary":"A pressure mark keeps echoing something that walked away.","header":"FIELD REPORT: TRACKWAY IMPRESSION","body":"Agent,\n\nScan received.\n\nThe recovered mark is more than a simple print.\n\nThe ground is still holding a faint memory of whatever passed over it.\n\nASTRA cannot yet confirm what made it, but the trace suggests something large, deliberate, and worth investigating.\n\nAnd remember:\nContain\nControl\nConsider\n\nGeneral StarGuardian\nDirector of ASTRA"},{"id":"magenta-fungal-bloom","marker":"ASTRA:UKGE:ANOMALY-02","name":"SPORE-CROWN BLOOM","type":"Fungus / airborne biological hazard","venue":"Venue 2","asset":"assets/anomaly-spore-crown-loop-anim-v3.webp","colour":"Magenta","glow":{"base":"#FF3ADF","soft":"rgba(255,58,223,0.38)","medium":"rgba(255,58,223,0.78)","strong":"rgba(255,58,223,0.95)"},"info":["Petal-crowns pulse in timed bursts; the rhythm is too tidy to dismiss.","Surface dust lifts around it before the scanner registers movement.","Air samples sparkle, then vanish, like the world is hiding its breath."],"summary":"A crown-like growth opens in strange timed pulses.","header":"FIELD REPORT: SPORE-CROWN BLOOM","body":"Agent,\n\nScan received.\n\nThe recovered structure is opening in measured cycles.\n\nASTRA cannot yet decide whether it is plant, fungus, mineral, or something that refuses tidy labels.\n\nTreat any drifting particles as part of the anomaly until Pax Astra says otherwise.\n\nAnd remember:\nContain\nControl\nConsider\n\nGeneral StarGuardian\nDirector of ASTRA"},{"id":"purple-liquid-basin","marker":"ASTRA:UKGE:ANOMALY-03","name":"RESONANT LIQUID BASIN","type":"Liquid source / chemical reservoir","venue":"Venue 5","asset":"assets/anomaly-resonant-liquid-basin-loop-anim-v3.webp","colour":"Purple","glow":{"base":"#A767FF","soft":"rgba(167,103,255,0.38)","medium":"rgba(167,103,255,0.78)","strong":"rgba(167,103,255,0.95)"},"info":["The liquid answers no visible wind, touch, heat, or gravity shift.","Scanner audio picked up a soft harmonic under the ripple pattern.","Do not drink it. Do not name it. It may already be listening."],"summary":"A contained pool ripples without visible contact.","header":"FIELD REPORT: RESONANT LIQUID BASIN","body":"Agent,\n\nScan received.\n\nA basin of exposed material has been confirmed.\n\nASTRA is refusing to call it water until it behaves like water.\n\nThe surface is moving without touch, wind, or obvious force, which makes it fascinating and absolutely not for drinking.\n\nAnd remember:\nContain\nControl\nConsider\n\nGeneral StarGuardian\nDirector of ASTRA"},{"id":"lime-gas-vent","marker":"ASTRA:UKGE:ANOMALY-04","name":"PRESSURE GAS VENT","type":"Atmospheric / geological vent","venue":"Venue 3","asset":"assets/anomaly-pressure-gas-vent-loop-anim-v3.webp","colour":"Lime","glow":{"base":"#8FFF38","soft":"rgba(143,255,56,0.38)","medium":"rgba(143,255,56,0.78)","strong":"rgba(143,255,56,0.95)"},"info":["The plume vents upward, pauses, then resumes like a buried engine breathing.","Pressure below the crust is active, but the fracture edge remains sealed.","ASTRA sensors briefly mistook the vapour for a distress beacon."],"summary":"A sealed fracture releases luminous vapour in pulses.","header":"FIELD REPORT: PRESSURE GAS VENT","body":"Agent,\n\nScan received.\n\nA luminous emission point has been logged.\n\nThe release pattern is too regular to dismiss as simple leakage.\n\nSomething below the surface is producing pressure in a way Pax Astra has not yet classified.\n\nAnd remember:\nContain\nControl\nConsider\n\nGeneral StarGuardian\nDirector of ASTRA"},{"id":"gold-sap-stump","marker":"ASTRA:UKGE:ANOMALY-05","name":"LUMINOUS SAP STUMP","type":"Flora residue / organic secretion","venue":"Venue 6","asset":"assets/anomaly-luminous-sap-stump-loop-anim-v3.webp","colour":"Gold","glow":{"base":"#FFD84A","soft":"rgba(255,216,74,0.38)","medium":"rgba(255,216,74,0.78)","strong":"rgba(255,216,74,0.95)"},"info":["The cut surface keeps producing luminous material after visible damage.","Energy readings rise whenever the scanner gets close, then settle again.","It may be healing, warning, feeding, or politely refusing to die."],"summary":"A damaged organic column continues to bleed gold light.","header":"FIELD REPORT: LUMINOUS SAP STUMP","body":"Agent,\n\nScan received.\n\nThis structure appears damaged, but not inactive.\n\nThe exposed surface is still producing luminous material in steady movement.\n\nPax Astra has seen resilient worlds before, but this feels less like survival and more like refusal.\n\nAnd remember:\nContain\nControl\nConsider\n\nGeneral StarGuardian\nDirector of ASTRA"},{"id":"orange-geode-core","marker":"ASTRA:UKGE:ANOMALY-06","name":"EMBERHEART GEODE","type":"Mineral / energy-reactive crystal","venue":"Venue 4","asset":"assets/anomaly-emberheart-geode-loop-anim-v3.webp","colour":"Orange","glow":{"base":"#FF9C2E","soft":"rgba(255,156,46,0.38)","medium":"rgba(255,156,46,0.78)","strong":"rgba(255,156,46,0.95)"},"info":["Layered crystal holds warmth without a matching external source.","Light bends inward first, then exits brighter than it arrived.","If this is a battery, UKGE built it without asking our physics nicely."],"summary":"A crystal chamber stores warm pulses like bottled sunrise.","header":"FIELD REPORT: EMBERHEART GEODE","body":"Agent,\n\nScan received.\n\nA crystalline formation has been logged with a stable internal pulse.\n\nThe chamber seems to hold warmth without a clear source.\n\nIf this is a battery, the U.K.G.E. built it without asking our physics nicely.\n\nAnd remember:\nContain\nControl\nConsider\n\nGeneral StarGuardian\nDirector of ASTRA"}],"missionBrief":{"id":"mission-brief","title":"MISSION BRIEF: U.K.G.E. SURVEY","body":"Agent,\n\nASTRA has intercepted anomalous signals from the unknown graphite exoplanet (U.K.G.E.).\n\nYour first mission should be a straightforward search-and-collect survey with no confirmed danger.\n\nPax Astra scans suggest the U.K.G.E. is rich with life in many different forms, spread across a wide variety of terrain.\n\nExplore as much of this world as your mission window allows.\n\nCheck the paths, corners, stalls, and strange little nooks that catch your eye.\n\nASTRA has located six potentially vital anomalous signals that are especially worth investigating.\n\nYour ASTRA map has been programmed with the relevant coordinates.\n\nFollow the map to the correct zone, locate the anomaly site, and use your scanner to record whatever is happening there.\n\nOnce the scan is complete, your terminal will transmit the data back to Pax Astra and you should receive a new transmission confirming the transfer.\n\nThank you for your service, Agent.\n\nAnd remember:\nContain\nControl\nConsider\n\nGeneral StarGuardian\nDirector of ASTRA"},"fiveScanMessage":{"id":"mission-status-5","title":"MISSION STATUS UPDATE","body":"Agent,\n\nFive anomaly reports have now reached Pax Astra.\n\nThe U.K.G.E. is proving livelier, stranger, and more promising than the first scans suggested.\n\nOne priority signal remains unresolved.\n\nIf your mission window allows, locate the final coordinate before returning to ASTRA HQ at the Roll Britannia stand.\n\nAnd remember:\nContain\nControl\nConsider\n\nGeneral StarGuardian\nDirector of ASTRA"},"sixScanMessage":{"id":"mission-complete-6","title":"MISSION COMPLETE","baseBody":"Agent,\n\nAll six anomaly readings have been recovered from the U.K.G.E.\n\nPax Astra is processing a survey profile filled with unusual life signs, strange materials, and promising field data.\n\nThis is not the end of the investigation.\n\nIt is the start of a much bigger one.\n\nReturn to ASTRA HQ at the Roll Britannia stand to collect any physical rewards you have earned.","endings":{"emailPrizeUpdates":"Your prize draw details are logged. ASTRA will contact you by email if you are successful in the Special Agent's Draw, and Roll Britannia may also contact you about future ASTRA missions.","emailPrize":"Your prize draw details are logged. ASTRA will contact you by email if you are successful in the Special Agent's Draw.","emailNoPrize":"Your contact details are saved. If you would also like to enter the Special Agent's Draw, open Agent Profile, tick the prize draw box, and save your details.","noEmail":"If you want ASTRA to contact you for the Special Agent's Draw, open Agent Profile, enter your email address, tick the prize draw box, and save your details."},"signoff":"And remember:\nContain\nControl\nConsider\n\nGeneral StarGuardian\nDirector of ASTRA"},"editingGuide":{"purpose":"Edit this file to change app wording. Text in this file is pulled into the game automatically.","important":"Do not change ids, marker payloads, asset paths, or object key names unless you also update the app logic.","safeToEdit":["missionBrief.title","missionBrief.body","anomalies[].name","anomalies[].info","anomalies[].summary","anomalies[].header","anomalies[].body","fiveScanMessage","sixScanMessage","uiText","anomalies[].colour","anomalies[].glow"],"markerMappingLocked":{"ASTRA:UKGE:ANOMALY-01":"TRACKWAY IMPRESSION","ASTRA:UKGE:ANOMALY-02":"SPORE-CROWN BLOOM","ASTRA:UKGE:ANOMALY-03":"RESONANT LIQUID BASIN","ASTRA:UKGE:ANOMALY-04":"PRESSURE GAS VENT","ASTRA:UKGE:ANOMALY-05":"LUMINOUS SAP STUMP","ASTRA:UKGE:ANOMALY-06":"EMBERHEART GEODE"}},"uiText":{"scannerIdleWord":"SCANNING","scannerDataFound":"DATA FOUND","scannerInstruction":"AIM SCANNER\n\n\nAT ANOMALY","unresolvedSignalTitle":"ANOMALY LOCATION","unresolvedSignalDescription":"Coordinates logged. Investigation pending scanner confirmation.","mapComingSoon":"COMING SOON","simulateScanButton":"SIMULATE SCAN","astraAdventuresOpening":"ASTRA ADVENTURES LINK OPENING","profile":{"title":"AGENT PROFILE","agentNameLabel":"AGENT NAME","emailLabel":"EMAIL ADDRESS","prizeDrawLabel":"ENTER ME INTO THE ASTRA PRIZE DRAW IF I COMPLETE THE FULL ANOMALY SURVEY","updatesLabel":"SUBSCRIBE ME TO ROLL BRITANNIA / ASTRA FUTURE MISSION UPDATES","saveButton":"SAVE PROFILE"},"popups":{"newMessage":"NEW MESSAGE RECEIVED","profileSaved":"PROFILE SAVED","markerAlreadyLogged":"MARKER ALREADY LOGGED","noUnresolvedSignals":"NO UNRESOLVED SIGNALS REMAIN"}}};
 
 let layout = EMBEDDED_LAYOUT;
 
-const ASTRA_DEFAULT_HEADER_ASSET_LAYOUT = {"rbLogo":{"x":45,"y":45,"width":200,"height":80,"rotation":0,"zIndex":130},"backButton":{"x":825,"y":45,"width":200,"height":80,"rotation":0,"zIndex":140}};
+const ASTRA_DEFAULT_HEADER_ASSET_LAYOUT = {"rbLogo":{"x":78,"y":44,"width":173,"height":73,"rotation":0,"zIndex":130},"backButton":{"x":782,"y":39,"width":260,"height":92,"rotation":0,"zIndex":140}};
 function getAstraHeaderAssetLayout(){
   const src = window.ASTRA_HEADER_ASSET_LAYOUT_CONFIG || {};
   return {
@@ -140,6 +140,7 @@ let videoStream = null;
 let detectorTimer = null;
 let activeMessageId = 'mission-brief';
 let scanStatus = t('uiText.scannerIdleWord','SCANNING');
+let inboxMessageVisible = false;
 let pendingScanLock = false;
 let visualPatternCandidate = null;
 let visualPatternCandidateCount = 0;
@@ -161,14 +162,20 @@ function getVisibleViewportHeight(){
 }
 function isCriticalUiLayer(layer, pageName){
   const asset = String((layer && layer.asset) || '').toLowerCase();
+  const id = String((layer && layer.id) || '').toLowerCase();
+  const name = String((layer && layer.name) || '').toLowerCase();
   if(!layer || layer.type !== 'image') return false;
 
-  // v28 strict loader rule:
-  // only these three shell assets may show while LOADING is on screen.
-  // Every other page-specific UI/image/text waits hidden until assets are ready.
+  // Critical shell/header assets must remain visible during LOADING.
+  // This includes the background UI, Roll Britannia logo, back button if present,
+  // and the two blank header arrow panels.
   if(asset.endsWith('assets/background-ui.webp')) return true;
   if(asset.endsWith('assets/background-ui-back-button.webp')) return true;
   if(asset.endsWith('assets/rb-logo.webp')) return true;
+  if(asset.endsWith('assets/panel-left.webp')) return true;
+  if(asset.endsWith('assets/panel-right.webp')) return true;
+  if(id === 'astra_header_panel_left' || id === 'astra_header_panel_right') return true;
+  if(name.includes('header blank arrow panel')) return true;
   return false;
 }
 function attachRouteLoader(app, pageName){
@@ -281,6 +288,8 @@ function loadProgress(){
   p.messagesRead = p.messagesRead || f.messagesRead;
   p.activeMessageId = p.activeMessageId || f.activeMessageId;
   p.profile = {...f.profile, ...(p.profile || {})};
+  p.profile.dob = p.profile.dob || {day:'',month:'',year:'',iso:''};
+  p.profile.completed = !!p.profile.completed;
   p.missionBriefAutoOpened = !!p.missionBriefAutoOpened;
   return p;
 }
@@ -328,8 +337,20 @@ function addMessage(id, popup=true){
   const p = loadProgress();
   if(!p.messages.includes(id)){
     p.messages.push(id);
+    p.messagesRead = p.messagesRead || {};
+    // Hide unread indicator until the transmission alert has appeared.
+    p.messagesRead[id] = {time:new Date().toISOString(), hiddenUntilTransmission:true};
     saveProgress(p);
-    if(popup) showPopup(t('uiText.popups.newMessage','NEW MESSAGE RECEIVED'));
+    if(popup){
+      waitForCurrentStageReadyThen(()=>{
+        showIncomingTransmissionPopup();
+        revealUnreadTransmission(id, 2600);
+      }, 0);
+    }else{
+      delete p.messagesRead[id];
+      saveProgress(p);
+      refreshUnreadVisualState();
+    }
   }
 }
 function markMessageRead(id){
@@ -508,24 +529,45 @@ async function runScannerDiscoveryReveal(stage, selectedId, runId){
   await typeTextToElement(info3El, fullInfo3, 16, ok);
 }
 
+function showIncomingTransmissionPopup(){
+  showPopup('NEW TRANSMISSION');
+}
+function revealUnreadTransmission(id='mission-brief', delayMs=2600){
+  setTimeout(()=>{
+    const p=loadProgress();
+    if(!p.messages.includes(id)) p.messages.unshift(id);
+    p.messagesRead = p.messagesRead || {};
+    delete p.messagesRead[id];
+    p.activeMessageId = p.activeMessageId || id;
+    saveProgress(p);
+    activeMessageId = p.activeMessageId;
+    refreshUnreadVisualState();
+  }, delayMs);
+}
+
 function boot(){
   installGestureLocks();
   lockPortrait();
   document.documentElement.style.setProperty('--locked-app-height', `${lockedAppHeight}px`);
   preloadAstraAssets();
+
   const p=loadProgress();
-  activeMessageId = p.activeMessageId || 'mission-brief';
-  firstOpenThisBoot = !p.missionBriefAutoOpened;
-  if(firstOpenThisBoot){
+  if(!p.messages.includes('mission-brief')) p.messages.unshift('mission-brief');
+
+  if(!p.profile.completed){
+    // First-run gate: user must save required agent profile fields before continuing.
+    renderPage('profile');
+  }else{
     p.activeMessageId = 'mission-brief';
-    p.missionBriefAutoOpened = true;
-    p.messagesRead['mission-brief'] = {time:new Date().toISOString()};
+    p.missionBriefAutoOpened = false;
+    p.messagesRead = p.messagesRead || {};
+    p.messagesRead['mission-brief'] = {time:new Date().toISOString(), hiddenUntilTransmission:true};
     saveProgress(p);
     activeMessageId = 'mission-brief';
-    renderPage('inbox', null, {typewriter:true});
-  } else {
     renderPage('home');
+    startHomeTransmissionSequence('mission-brief');
   }
+
   window.addEventListener('resize', scaleStage, {passive:true});
   window.addEventListener('orientationchange', () => { window.scrollTo(0,0); setTimeout(()=>{ lockPortrait(); scaleStage(); }, 80); }, {passive:true});
   if(window.visualViewport){
@@ -534,12 +576,64 @@ function boot(){
   }
 }
 
+function startHomeTransmissionSequence(id='mission-brief'){
+  // Reset to the pre-alert state: no green dot until the alert has appeared.
+  const p=loadProgress();
+  if(!p.messages.includes(id)) p.messages.unshift(id);
+  p.messagesRead = p.messagesRead || {};
+  p.activeMessageId = id;
+  p.messagesRead[id] = {time:new Date().toISOString(), hiddenUntilTransmission:true};
+  saveProgress(p);
+  activeMessageId = id;
+  refreshUnreadVisualState();
+
+  waitForCurrentStageReadyThen(()=>{
+    showIncomingTransmissionPopup();
+    revealUnreadTransmission(id, 2600);
+  }, 350);
+}
+
+function openInboxWithoutMarkingRead(){
+  // Opening the inbox must not mark anything as read.
+  // If a message has already been opened/read, reopen the last active message.
+  // If no message has been opened yet, keep the right-hand display blank.
+  const p = loadProgress();
+  const activeId = activeMessageId || p.activeMessageId;
+  const shouldOpenLastReadMessage = Boolean(activeId && p.messagesRead && p.messagesRead[activeId]);
+  inboxMessageVisible = shouldOpenLastReadMessage;
+  renderPage('inbox', null, {preserveUnread:true, openMessage:shouldOpenLastReadMessage});
+}
+
+function openInboxMessage(id){
+  // This is the only action that marks a message as read.
+  markMessageRead(id);
+  inboxMessageVisible = true;
+  activeMessageId = id;
+
+  const active=getActiveMessage();
+  const header=document.querySelector('.inbox-active-header');
+  const body=document.getElementById('activeMessageBody');
+
+  if(header){
+    header.textContent = active ? active.title : '';
+    header.style.visibility = 'visible';
+  }
+  if(body){
+    body.textContent = active ? active.body : '';
+    body.style.visibility = 'visible';
+  }
+
+  refreshUnreadVisualState();
+}
+
 function renderPage(pageName, selectedId=null, opts={}){
   stopCamera();
   clearTypewriter();
   cancelScannerReveal();
   currentPage = pageName;
   selectedAnomalyId = selectedId;
+  if(pageName === 'inbox') inboxMessageVisible = Boolean(opts.openMessage);
+  else inboxMessageVisible = false;
   const app=document.getElementById('app');
   app.innerHTML='';
   const stage=document.createElement('div');
@@ -554,6 +648,8 @@ function renderPage(pageName, selectedId=null, opts={}){
 
   // Inbox is a pop-up over the full Home Terminal. Other pages replace Home.
   if(pageName === 'inbox'){
+    // Opening the inbox must NOT mark the active message as read.
+    // A message is only marked read when the user taps that specific message row/icon/text.
     renderJsonPageLayers(stage, 'home', selectedId, opts, 'home');
     addAstraAdventuresButton(stage);
     renderJsonPageLayers(stage, 'inbox', selectedId, opts, 'inbox');
@@ -595,7 +691,6 @@ function renderJsonPageLayers(stage, pageKey, selectedId=null, opts={}, behavior
 
 function addSpaceBackgroundLayerAfterBackgroundUi(stage, layer, pageName){
   const asset = String((layer && layer.asset) || '').toLowerCase();
-  if(pageName === 'anomalyDetail') return;
   if(layer.type !== 'image' || !asset.endsWith('assets/background-ui.webp')) return;
   const wrap = document.createElement('div');
   wrap.className = 'space-background-layer';
@@ -648,20 +743,21 @@ function createLayer(layer, pageName, selectedId, opts){
     el.appendChild(img);
     if(String(layer.asset || '').includes('background-ui-back-button.webp') || String(layer.name || '').toLowerCase().includes('back button')) el.classList.add('back-button-glow');
     if(pageName === 'scanner' && (layer.name || '').includes('unknown_anomaly')) {
-      // New animated WebP anomalies already contain their own movement.
-      // Keep the original scanner layer position/size only; no old pulse, float, scale, glow-cycle, padding, or JS movement.
       el.classList.add('anomaly-media-static');
       el.style.animation='none';
       el.style.transition='none';
       el.style.filter='none';
       el.style.padding='0';
       el.style.overflow='visible';
-      img.style.animation='none';
       img.style.transition='none';
-      img.style.transform='none';
-      img.style.filter='none';
       img.style.objectFit='contain';
       img.style.objectPosition='center center';
+      if(!selectedId) el.classList.add('unknown-anomaly-placeholder-motion');
+      else {
+        img.style.animation='none';
+        img.style.transform='none';
+        img.style.filter='none';
+      }
     }
     if(pageName === 'home' && (layer.name || '') === 'astronaut profile icon transparent') el.classList.add('home-icon-attention-pulse');
     if(pageName === 'home' && (layer.name || '') === 'inbox vertical transparent' && hasUnreadMessages()) {
@@ -676,8 +772,10 @@ function createLayer(layer, pageName, selectedId, opts){
     }
     if(pageName === 'dataLog' && (layer.name || '').includes('unknown_anomaly')) {
       const slotAnomaly = dataLogSlotOrder()[slotFromDataLogLayer(layer.x, layer.y)];
-      if(slotAnomaly && loadProgress().scanned[slotAnomaly.id]) setAnomalyGlow(el, slotAnomaly);
+      const isScanned = Boolean(slotAnomaly && loadProgress().scanned[slotAnomaly.id]);
+      if(isScanned) setAnomalyGlow(el, slotAnomaly);
       el.classList.add('anomaly-media-static');
+      if(!isScanned) el.classList.add('unknown-anomaly-placeholder-motion');
     }
     wireImageClick(el, layer, pageName);
   } else if(layer.type === 'text'){
@@ -770,6 +868,20 @@ function resolveImage(layer,pageName,selectedId){
   }
   return layer.asset || TRANSPARENT_PIXEL;
 }
+function mapPinForAnomalyId(anomalyId){
+  for(const zone of ASTRA_MAP_ZONES){
+    const pin=(zone.pins || []).find(p => p.anomalyId === anomalyId);
+    if(pin) return pin;
+  }
+  return null;
+}
+function unresolvedDataLogText(a){
+  const pin = a ? mapPinForAnomalyId(a.id) : null;
+  const coord = pin && pin.coordinates ? pin.coordinates : 'ASTRA COORDINATES: UNKNOWN';
+  const stand = pin && pin.standRef ? `\n${pin.standRef}` : '';
+  return `ANOMALY LOCATION\n${coord}${stand}\nINVESTIGATION PENDING SCANNER CONFIRMATION`;
+}
+
 function resolveText(layer,pageName,selectedId){
   const lname=layer.name || ''; const p=loadProgress();
   if(pageName === 'anomalyDetail'){
@@ -792,15 +904,15 @@ function resolveText(layer,pageName,selectedId){
   if(pageName === 'inbox'){
     if(lname === 'Close Button') return '';
     const active=getActiveMessage();
-    if(lname === 'MAIL MESSAGE HEADER') return active.title;
-    if(lname === 'Mail Message Content') return active.body;
+    if(lname === 'MAIL MESSAGE HEADER') return inboxMessageVisible ? active.title : '';
+    if(lname === 'Mail Message Content') return inboxMessageVisible ? active.body : '';
     const slot=inboxTextSlotFromLayer(layer);
     if(slot !== null){ const msg=getMessageBySlot(slot); return msg ? msg.title : ''; }
   }
   if(pageName === 'dataLog' && lname.startsWith('Anomaly')){
     const a=dataLogSlotOrder()[dataLogTextSlotFromLayer(layer)];
     if(a && p.scanned[a.id]) return `${a.name}\n${a.summary}`;
-    return `${t('uiText.unresolvedSignalTitle','UNRESOLVED SIGNAL')}\n${t('uiText.unresolvedSignalDescription','Scan anomaly marker to reveal classification and field data.')}`;
+    return unresolvedDataLogText(a);
   }
   return layer.text || '';
 }
@@ -821,6 +933,55 @@ function hasUnreadMessages(){
   return allMessages().some(msg=>!p.messagesRead[msg.id]);
 }
 
+function waitForCurrentStageReadyThen(callback, delayMs=0){
+  const stage=document.getElementById('appStage');
+  const run=()=>setTimeout(()=>{ try{ callback(); }catch{} }, delayMs);
+  if(!stage || !stage.classList.contains('ui-loading')){ run(); return; }
+
+  let done=false;
+  const finish=()=>{
+    if(done) return;
+    done=true;
+    if(observer){ try{ observer.disconnect(); }catch{} }
+    run();
+  };
+  const observer=new MutationObserver(()=>{
+    if(!stage.classList.contains('ui-loading')) finish();
+  });
+  observer.observe(stage,{attributes:true,attributeFilter:['class']});
+  setTimeout(finish, 9500);
+}
+
+function refreshUnreadVisualState(){
+  const unread=hasUnreadMessages();
+
+  document.querySelectorAll('.layer.image[data-layer-name="inbox vertical transparent"]').forEach(el=>{
+    if(unread){
+      el.classList.add('home-icon-attention-pulse');
+      if(!el.querySelector('.home-inbox-unread-dot')){
+        const unreadDot=document.createElement('span');
+        unreadDot.className='home-inbox-unread-dot';
+        el.appendChild(unreadDot);
+      }
+    }else{
+      el.classList.remove('home-icon-attention-pulse');
+      el.querySelectorAll('.home-inbox-unread-dot').forEach(dot=>dot.remove());
+    }
+  });
+
+  document.querySelectorAll('.inbox-message-row[data-message-id]').forEach(row=>{
+    const id=row.dataset.messageId;
+    const icon=row.querySelector('.inbox-message-icon');
+    row.classList.toggle('is-active', inboxMessageVisible && id === activeMessageId);
+    if(icon){
+      const p=loadProgress();
+      icon.src=versionedAsset(p.messagesRead[id] ? 'assets/mail-open-icon.webp' : 'assets/mail-closed-icon.webp');
+    }
+  });
+}
+
+
+
 function wireImageClick(el,layer,pageName){
   const lname=layer.name || '';
   if(lname === 'RB LOWECASE LOGO R' || (layer.asset || '').includes('rb-logo')){
@@ -839,13 +1000,13 @@ function wireImageClick(el,layer,pageName){
   if(pageName === 'home'){
     if(lname === 'futuristic sci fi scanner interface panel'){ el.classList.add('clickable'); el.addEventListener('click',()=>renderPage('anomalyDetail')); }
     if(lname === 'map vertical transparent'){ el.classList.add('clickable'); el.addEventListener('click',()=>renderPage('map')); }
-    if(lname === 'inbox vertical transparent'){ el.classList.add('clickable'); el.addEventListener('click',()=>renderPage('inbox')); }
+    if(lname === 'inbox vertical transparent'){ el.classList.add('clickable'); el.style.pointerEvents='auto'; el.addEventListener('click',()=>openInboxWithoutMarkingRead()); }
     if(lname === 'futuristic data log ui panel'){ el.classList.add('clickable'); el.addEventListener('click',()=>renderPage('dataLog')); }
     if(lname === 'astronaut profile icon transparent'){ el.classList.add('clickable'); el.addEventListener('click',()=>renderPage('profile')); }
   }
   if(pageName === 'inbox' && lname.includes('Mail Open Icon')){
     const msg=getMessageBySlot(inboxSlotFromLayer(layer));
-    if(msg){ el.classList.add('clickable'); el.addEventListener('click',()=>{ markMessageRead(msg.id); renderPage('inbox'); }); }
+    if(msg){ el.classList.add('clickable'); el.addEventListener('click',()=>openInboxMessage(msg.id)); }
   }
   if(pageName === 'dataLog' && lname.includes('unknown_anomaly')){
     const a=dataLogSlotOrder()[slotFromDataLogLayer(layer.x,layer.y)];
@@ -857,7 +1018,7 @@ function wireTextClick(el,layer,pageName){
   const slot=inboxTextSlotFromLayer(layer);
   if(slot === null) return;
   const msg=getMessageBySlot(slot);
-  if(msg){ el.classList.add('clickable'); el.style.pointerEvents='auto'; el.addEventListener('click',()=>{ markMessageRead(msg.id); renderPage('inbox'); }); }
+  if(msg){ el.classList.add('clickable'); el.style.pointerEvents='auto'; el.addEventListener('click',()=>openInboxMessage(msg.id)); }
 }
 
 
@@ -870,6 +1031,7 @@ function addInboxList(stage){
   messages.forEach((msg,idx)=>{
     const row=document.createElement('div');
     row.className='inbox-message-row clickable';
+    row.dataset.messageId=msg.id;
     row.style.top=`${idx*110}px`;
     const icon=document.createElement('img');
     icon.className='inbox-message-icon';
@@ -878,7 +1040,7 @@ function addInboxList(stage){
     title.className='inbox-message-title';
     title.textContent=msg.title;
     row.appendChild(icon); row.appendChild(title);
-    row.addEventListener('click',()=>{ markMessageRead(msg.id); renderPage('inbox'); });
+    row.addEventListener('click',()=>openInboxMessage(msg.id));
     list.appendChild(row);
   });
   stage.appendChild(list);
@@ -958,7 +1120,7 @@ function getMapUiLayout(){
     mainFrame:{x:0,y:146,width:816,height:610},
     thumbStrip:{x:0,y:792,width:816,height:172},
     intel:{x:0,y:1018,width:816,height:258},
-    text:{intelLabel:'SIGNAL INTEL',defaultKicker:'ASTRA CARTOGRAPHY'},
+    text:{intelLabel:'PAX ASTRA INTEL',defaultKicker:'ASTRA CARTOGRAPHY'},
     loader:{label:'LOADING'}
   };
   return {
@@ -1057,6 +1219,23 @@ function renderMapLayerStack(host, zone){
   host.appendChild(canvas);
   return canvas;
 }
+function mapPinIntelLine(pin){
+  const anomaly = getAnomaly(pin.anomalyId);
+  const progress = loadProgress();
+  const isLogged = Boolean(anomaly && progress.scanned[anomaly.id]);
+  const coords = String(pin.coordinates || 'Z?-???').replace(/^ASTRA COORDINATES:\s*/i,'');
+  if(isLogged && anomaly) return `${coords} - ${anomaly.name}`;
+  return `${coords} - ANOMALY UNKNOWN - HEAD TO COORDINATES`;
+}
+function mapZoneDefaultIntelBody(zone){
+  const base = zone.defaultIntelBody || (zone.id === 'overview'
+    ? 'Tap a highlighted zone to open its close-range scan, or tap a blinking signal to inspect ASTRA coordinates.'
+    : `Tap the blinking signal marker inside ${zone.title} to inspect its ASTRA coordinates.`);
+  const pins = Array.isArray(zone.pins) ? zone.pins : [];
+  if(!pins.length) return base;
+  return `${base}\n\n${pins.map(mapPinIntelLine).join('\n')}`;
+}
+
 function addAstraMap(stage){
   const mapUi=getMapUiLayout();
   const terminal=document.createElement('div');
@@ -1093,7 +1272,7 @@ function addAstraMap(stage){
   const intel=document.createElement('div');
   intel.className='map-intel-panel';
   applyMapUiBox(intel, mapUi.intel);
-  intel.innerHTML=`<div class="map-intel-label">${mapUi.text.intelLabel || 'SIGNAL INTEL'}</div><div class="map-intel-title"></div><div class="map-intel-body"></div>`;
+  intel.innerHTML=`<div class="map-intel-label">${mapUi.text.intelLabel || 'PAX ASTRA INTEL'}</div><div class="map-intel-title"></div><div class="map-intel-body"></div>`;
 
   terminal.appendChild(header);
   terminal.appendChild(mainFrame);
@@ -1111,9 +1290,7 @@ function addAstraMap(stage){
   function setIntel(pin=null, zone=getMapZone(activeZoneId)){
     if(!pin){
       intelTitle.textContent = zone.defaultIntelTitle || (zone.id === 'overview' ? 'ZONE SIGNALS' : `${zone.title} SIGNALS`);
-      intelBody.textContent = zone.defaultIntelBody || (zone.id === 'overview'
-        ? 'Tap a highlighted zone to open its close-range scan, or tap a blinking signal to inspect ASTRA coordinates.'
-        : `Tap the blinking signal marker inside ${zone.title} to inspect its ASTRA coordinates.`);
+      intelBody.textContent = mapZoneDefaultIntelBody(zone);
       return;
     }
     intelTitle.textContent=mapPinDisplayName(pin);
@@ -1206,16 +1383,241 @@ function addSimulateButton(stage){
 }
 function showPopup(text){
   const app=document.getElementById('app');
+  const host=document.getElementById('appStage') || app;
   app.querySelectorAll('.popup-message').forEach(existing=>existing.remove());
+
   const p=document.createElement('div');
   p.className='popup-message';
+  const isTransmission = String(text || '').toUpperCase() === 'NEW TRANSMISSION';
+  if(isTransmission) p.classList.add('incoming-transmission-popup');
   p.textContent=text;
-  app.appendChild(p);
+
+  // v46: popups match the Agent Profile panel width and horizontal position.
+  // Current profile panel: left 170px, width 740px in the 1080px HUD stage.
+  const popupWidth = 740;
+  const popupLeft = 170;
+  const popupTop = isTransmission ? 560 : 810;
+
+  Object.assign(p.style, {
+    position:'absolute',
+    left:`${popupLeft}px`,
+    top:`${popupTop}px`,
+    width:`${popupWidth}px`,
+    maxWidth:`${popupWidth}px`,
+    minWidth:'0',
+    transform:'none',
+    boxSizing:'border-box',
+    whiteSpace:'normal',
+    overflowWrap:'break-word',
+    wordBreak:'normal',
+    textAlign:'center',
+    fontSize: isTransmission ? '54px' : '',
+    lineHeight: isTransmission ? '1' : '',
+    whiteSpace: isTransmission ? 'nowrap' : 'normal',
+    zIndex:'999999'
+  });
+
+  host.appendChild(p);
   setTimeout(()=>p.remove(),2400);
+}
+
+function normaliseAgentNameForFilter(value){
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g,'')
+    .replace(/[0@]/g,'o')
+    .replace(/[1!|]/g,'i')
+    .replace(/[3]/g,'e')
+    .replace(/[4]/g,'a')
+    .replace(/[5$]/g,'s')
+    .replace(/[7]/g,'t')
+    .replace(/[^a-z0-9]+/g,'');
+}
+function containsBlockedAgentName(value){
+  const raw = String(value || '').toLowerCase();
+  const compact = normaliseAgentNameForFilter(value);
+  const spaced = raw
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g,'')
+    .replace(/[0@]/g,'o')
+    .replace(/[1!|]/g,'i')
+    .replace(/[3]/g,'e')
+    .replace(/[4]/g,'a')
+    .replace(/[5$]/g,'s')
+    .replace(/[7]/g,'t')
+    .replace(/[^a-z0-9]+/g,' ')
+    .trim();
+
+  const words = spaced.split(/\s+/).filter(Boolean);
+  const blockedExact = new Set([
+    // profanity / insults
+    'fuck','fucker','fucking','fuk','fck',
+    'shit','shite','bitch','bastard','cunt','twat',
+    'wank','wanker','bollocks','prick','arse','arsehole','ass','asshole',
+    'slut','whore',
+    // dick is allowed as a real Richard nickname; insults using/near it are blocked below.
+    'dickhead','dichead','dikkhead','dikhead',
+    // slurs / offensive terms
+    'nigger','nigga','niggo','nigg','niger','niga','nigo',
+    'coon','chink','paki','spic','kike','gook',
+    'retard','retarded','faggot','fag',
+    // genital / sexual terms — keep profile names PG / universal
+    'cock','penis','pennis','peen','willy','knob','boner','balls','testicle','testicles','scrotum',
+    'vagina','vag','pussy','clit','clitoris','boob','boobs','tits','tit','nipple','nipples',
+    'sex','sexy','porn','porno','cum','semen','jizz','orgasm','anal','anus','buttplug','dildo','fetish','bdsm'
+  ]);
+  if(words.some(w => blockedExact.has(w))) return true;
+
+  const blockedCompact = [
+    'fuck','fuk','fck',
+    'shit','shite','cunt','twat',
+    'wank','wanker','bastard','arsehole','asshole',
+    // Allow standalone "dick", but block dickhead-style variants and misspellings.
+    'dickhead','dichead','dikkhead','dikhead',
+    'nigger','nigga','niggo','nigg','niger','niga','nigo',
+    'coon','chink','paki','spic','kike','gook',
+    'retard','faggot',
+    'cock','penis','pennis','peen','willy','knob','boner','balls','testicle','scrotum',
+    'vagina','pussy','clit','clitoris','boob','tits','nipple',
+    'sex','sexy','porn','cum','semen','jizz','orgasm','anal','anus','buttplug','dildo','fetish','bdsm'
+  ];
+  if(blockedCompact.some(term => compact.includes(term))) return true;
+
+  const collapsedSpaced = spaced.replace(/\s+/g,'');
+  if(blockedCompact.some(term => collapsedSpaced.includes(term))) return true;
+
+  return false;
+}
+function profilePopup(message){
+  showPopup(String(message || '').toUpperCase());
+}
+function fitTextToSingleLine(el, maxPx=34, minPx=10){
+  if(!el) return;
+
+  const value = String(el.value ?? el.textContent ?? '');
+  el.style.setProperty('white-space','nowrap','important');
+  el.style.setProperty('text-overflow','clip','important');
+  el.style.setProperty('overflow','hidden','important');
+  el.style.setProperty('letter-spacing','.01em','important');
+
+  const styles = window.getComputedStyle(el);
+  const available = Math.max(20, el.clientWidth - 18);
+
+  const probe = document.createElement('span');
+  probe.textContent = value || ' ';
+  probe.style.position = 'fixed';
+  probe.style.left = '-99999px';
+  probe.style.top = '-99999px';
+  probe.style.visibility = 'hidden';
+  probe.style.whiteSpace = 'nowrap';
+  probe.style.fontFamily = styles.fontFamily;
+  probe.style.fontWeight = styles.fontWeight;
+  probe.style.fontStyle = styles.fontStyle;
+  probe.style.letterSpacing = '.01em';
+  probe.style.textTransform = styles.textTransform;
+  document.body.appendChild(probe);
+
+  let size = maxPx;
+  while(size > minPx){
+    probe.style.fontSize = `${size}px`;
+    const measured = probe.getBoundingClientRect().width;
+    if(measured <= available) break;
+    size -= 1;
+  }
+
+  probe.remove();
+  el.style.setProperty('font-size', `${size}px`, 'important');
+  el.style.setProperty('line-height', '1', 'important');
+
+  // Keep the start of the email visible and prevent mobile browsers from leaving it scrolled.
+  if('scrollLeft' in el) el.scrollLeft = 0;
+}
+function adjustEmailInputFont(input){
+  fitTextToSingleLine(input, 34, 10);
+}
+function adjustEmailDisplayFont(el){
+  fitTextToSingleLine(el, 26, 9);
+}
+function logoutAgentProfile(){
+  const p=loadProgress();
+  p.profile = {
+    agentName:'',
+    email:'',
+    dob:{day:'',month:'',year:'',iso:''},
+    prizeDraw:false,
+    updates:false,
+    completed:false
+  };
+  p.scanned = {};
+  p.usedMarkers = {};
+  p.messages = ['mission-brief'];
+  p.messagesRead = {};
+  p.activeMessageId = 'mission-brief';
+  p.missionBriefAutoOpened = false;
+  saveProgress(p);
+  activeMessageId = 'mission-brief';
+  inboxMessageVisible = false;
+  profilePopup('AGENT LOGGED OUT');
+  setTimeout(()=>renderPage('profile'), 600);
+}
+
+function ensureAgentProfileId(profile){
+  if(profile.profileId) return profile.profileId;
+  const id = (crypto && crypto.randomUUID) ? crypto.randomUUID() : `astra-agent-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  profile.profileId = id;
+  return id;
+}
+async function saveAgentProfileToFirebaseIfAvailable(profile){
+  const payload = {
+    ...profile,
+    savedAt: new Date().toISOString(),
+    source: 'ASTRA Field Terminal'
+  };
+
+  try{
+    // Optional Firebase compat SDK support if the host page has configured it.
+    if(window.firebase && typeof window.firebase.firestore === 'function'){
+      const db = window.firebase.firestore();
+      await db.collection('astraAgentProfiles').doc(payload.profileId).set(payload, {merge:true});
+      return true;
+    }
+
+    // Optional custom global Firestore/db bridge support.
+    if(window.db && typeof window.db.collection === 'function'){
+      await window.db.collection('astraAgentProfiles').doc(payload.profileId).set(payload, {merge:true});
+      return true;
+    }
+
+    // No Firebase config is currently bundled, so keep a local pending copy.
+    const pending = JSON.parse(localStorage.getItem('astraPendingAgentProfiles') || '[]');
+    pending.push(payload);
+    localStorage.setItem('astraPendingAgentProfiles', JSON.stringify(pending.slice(-20)));
+    return false;
+  }catch(err){
+    const pending = JSON.parse(localStorage.getItem('astraPendingAgentProfiles') || '[]');
+    pending.push({...payload, firebaseError:String(err && err.message || err)});
+    localStorage.setItem('astraPendingAgentProfiles', JSON.stringify(pending.slice(-20)));
+    return false;
+  }
+}
+function validEmail(value){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || '').trim());
+}
+function validDob(day, month, year){
+  const d=Number(day), m=Number(month), y=Number(year);
+  if(!Number.isInteger(d) || !Number.isInteger(m) || !Number.isInteger(y)) return false;
+  if(y < 1900 || y > new Date().getFullYear()) return false;
+  const date=new Date(y, m-1, d);
+  return date.getFullYear()===y && date.getMonth()===(m-1) && date.getDate()===d;
 }
 
 function renderProfile(stage){
   addImage(stage,'assets/background-ui.webp',-3,-3,1084,1925,-20);
+  const p=loadProgress();
+  const isOnboarding = !p.profile.completed;
+  let editMode = isOnboarding;
+
   const headerCfg = (typeof getAstraHeaderAssetLayout === 'function')
     ? getAstraHeaderAssetLayout()
     : {
@@ -1233,8 +1635,17 @@ function renderProfile(stage){
     headerCfg.backButton.zIndex
   );
   back.style.transform = `rotate(${headerCfg.backButton.rotation || 0}deg)`;
-  back.classList.add('clickable','back-button-glow');
-  back.addEventListener('click',()=>renderPage('home'));
+  back.classList.add('back-button-glow');
+
+  if(isOnboarding){
+    back.classList.remove('clickable');
+    back.classList.add('profile-header-disabled');
+    back.style.opacity='0.28';
+    back.style.pointerEvents='none';
+  }else{
+    back.classList.add('clickable');
+    back.addEventListener('click',()=>renderPage('home'));
+  }
 
   const logo=addImage(
     stage,
@@ -1246,31 +1657,204 @@ function renderProfile(stage){
     headerCfg.rbLogo.zIndex
   );
   logo.style.transform = `rotate(${headerCfg.rbLogo.rotation || 0}deg)`;
-  const p=loadProgress();
-  const panel=document.createElement('div'); panel.className='profile-panel'; panel.style.zIndex=500;
-  panel.innerHTML=`
-    <h1>${t('uiText.profile.title','AGENT PROFILE')}</h1>
-    <label>${t('uiText.profile.agentNameLabel','AGENT NAME')}<input type="text" id="agentName" value="${escapeAttr(p.profile.agentName)}"></label>
-    <label>${t('uiText.profile.emailLabel','EMAIL ADDRESS')}<input type="email" id="agentEmail" value="${escapeAttr(p.profile.email)}"></label>
-    <label class="check"><input type="checkbox" id="prizeDraw" ${p.profile.prizeDraw?'checked':''}> ${t('uiText.profile.prizeDrawLabel','ENTER ME INTO THE ASTRA PRIZE DRAW IF I COMPLETE THE FULL ANOMALY SURVEY')}</label>
-    <label class="check"><input type="checkbox" id="updates" ${p.profile.updates?'checked':''}> ${t('uiText.profile.updatesLabel','SUBSCRIBE ME TO ROLL BRITANNIA / ASTRA FUTURE MISSION UPDATES')}</label>
-    <button id="saveProfile">${t('uiText.profile.saveButton','SAVE PROFILE')}</button>
-  `;
+  if(isOnboarding){
+    logo.classList.remove('clickable');
+    logo.classList.add('profile-header-disabled');
+    logo.style.pointerEvents='none';
+    logo.style.opacity='0.28';
+  }
+
+  const panel=document.createElement('div');
+  panel.className='profile-panel';
+  if(isOnboarding) panel.classList.add('profile-panel-onboarding');
+  panel.style.zIndex=500;
   stage.appendChild(panel);
-  panel.querySelector('#saveProfile').addEventListener('click',()=>{
-    const pr=loadProgress();
-    pr.profile.agentName=panel.querySelector('#agentName').value.trim();
-    pr.profile.email=panel.querySelector('#agentEmail').value.trim();
-    pr.profile.prizeDraw=panel.querySelector('#prizeDraw').checked;
-    pr.profile.updates=panel.querySelector('#updates').checked;
-    saveProgress(pr);
-    renderPage('home');
-    setTimeout(()=>showPopup(t('uiText.popups.profileSaved','PROFILE SAVED')), 50);
-  });
-  panel.querySelectorAll('input').forEach(input=>{
-    input.addEventListener('focus',()=>{ profileInputFocused=true; scaleStage(); });
-    input.addEventListener('blur',()=>{ profileInputFocused=false; setTimeout(scaleStage, 120); });
-  });
+
+  function dobParts(){
+    const dob = p.profile.dob || {};
+    return {
+      day: dob.day || '',
+      month: dob.month || '',
+      year: dob.year || ''
+    };
+  }
+
+  function renderView(){
+    const dob = dobParts();
+    const dobDisplay = p.profile.dob && p.profile.dob.iso
+      ? p.profile.dob.iso
+      : [dob.day,dob.month,dob.year].filter(Boolean).join('/');
+    const prizeLocked = !!p.profile.prizeDraw;
+
+    if(!editMode){
+      panel.classList.remove('profile-edit-mode');
+      panel.innerHTML=`
+        <h1>${t('uiText.profile.title','AGENT PROFILE')}</h1>
+        <div class="profile-readout">
+          <div class="profile-readout-label">AGENT NAME</div>
+          <div class="profile-readout-value">${escapeAttr(p.profile.agentName || 'UNASSIGNED')}</div>
+          <div class="profile-readout-label">EMAIL ADDRESS</div>
+          <div class="profile-readout-value profile-email-value">${escapeAttr(p.profile.email || 'LOCKED')}</div>
+          <div class="profile-readout-label">DATE OF BIRTH</div>
+          <div class="profile-readout-value">${escapeAttr(dobDisplay || 'UNSET')}</div>
+        </div>
+        <label class="check locked-check"><input type="checkbox" id="prizeDraw" ${p.profile.prizeDraw?'checked':''} disabled> ${t('uiText.profile.prizeDrawLabel','ENTER ME INTO THE ASTRA PRIZE DRAW IF I COMPLETE THE FULL ANOMALY SURVEY')}</label>
+        <label class="check"><input type="checkbox" id="updates" ${p.profile.updates?'checked':''}> ${t('uiText.profile.updatesLabel','SUBSCRIBE ME TO ROLL BRITANNIA / ASTRA FUTURE MISSION UPDATES')}</label>
+        <div class="profile-button-row">
+          <button id="saveProfile">${t('uiText.profile.saveButton','SAVE PROFILE')}</button>
+          <button id="editProfile">EDIT PROFILE</button>
+          <button id="logoutProfile" class="profile-logout-button">LOG OUT</button>
+        </div>
+      `;
+
+      setTimeout(()=>adjustEmailDisplayFont(panel.querySelector('.profile-email-value')), 0);
+      setTimeout(()=>adjustEmailDisplayFont(panel.querySelector('.profile-email-value')), 160);
+      panel.querySelector('#saveProfile').addEventListener('click', async ()=>{
+        const pr=loadProgress();
+        pr.profile.updates = panel.querySelector('#updates').checked;
+        saveProgress(pr);
+        await saveAgentProfileToFirebaseIfAvailable(pr.profile);
+        profilePopup('PROFILE SAVED');
+      });
+      panel.querySelector('#editProfile').addEventListener('click', ()=>{
+        editMode = true;
+        renderView();
+      });
+      panel.querySelector('#logoutProfile').addEventListener('click', logoutAgentProfile);
+      return;
+    }
+
+    panel.classList.add('profile-edit-mode');
+    panel.innerHTML=`
+      <h1>${t('uiText.profile.title','AGENT PROFILE')}</h1>
+      ${isOnboarding ? `<div class="profile-onboarding-copy">WELCOME NEW AGENT.<br>PLEASE FILL IN AND SAVE YOUR AGENT PROFILE TO CONTINUE.</div>` : ''}
+      <label>${t('uiText.profile.agentNameLabel','AGENT NAME')}<input type="text" id="agentName" value="${escapeAttr(p.profile.agentName)}" autocomplete="name"></label>
+      <label>${t('uiText.profile.emailLabel','EMAIL ADDRESS')}<input type="email" id="agentEmail" value="${escapeAttr(p.profile.email)}" autocomplete="email" ${!isOnboarding ? 'readonly disabled' : ''}></label>
+      ${!isOnboarding ? `<div class="profile-locked-note">EMAIL ADDRESS LOCKED. LOG OUT TO CREATE A NEW AGENT PROFILE WITH A DIFFERENT EMAIL.</div>` : ''}
+      <div class="profile-dob-block">
+        <div class="profile-dob-label">DATE OF BIRTH</div>
+        <div class="profile-dob-grid">
+          <label>DATE<input type="number" id="agentDobDay" min="1" max="31" inputmode="numeric" value="${escapeAttr(dob.day || '')}"></label>
+          <label>MONTH<input type="number" id="agentDobMonth" min="1" max="12" inputmode="numeric" value="${escapeAttr(dob.month || '')}"></label>
+          <label>YEAR<input type="number" id="agentDobYear" min="1900" max="${new Date().getFullYear()}" inputmode="numeric" value="${escapeAttr(dob.year || '')}"></label>
+        </div>
+      </div>
+      <label class="check ${prizeLocked?'locked-check':''}"><input type="checkbox" id="prizeDraw" ${p.profile.prizeDraw?'checked':''} ${prizeLocked && !isOnboarding ? 'disabled' : ''}> ${t('uiText.profile.prizeDrawLabel','ENTER ME INTO THE ASTRA PRIZE DRAW IF I COMPLETE THE FULL ANOMALY SURVEY')}</label>
+      <label class="check"><input type="checkbox" id="updates" ${p.profile.updates?'checked':''}> ${t('uiText.profile.updatesLabel','SUBSCRIBE ME TO ROLL BRITANNIA / ASTRA FUTURE MISSION UPDATES')}</label>
+      <div class="profile-validation-message" id="profileValidationMessage"></div>
+      <div class="profile-button-row">
+        <button id="saveProfile">${t('uiText.profile.saveButton','SAVE PROFILE')}</button>
+        ${!isOnboarding ? '<button id="cancelEditProfile">CANCEL</button><button id="logoutProfile" class="profile-logout-button">LOG OUT</button>' : ''}
+      </div>
+    `;
+
+    const saveButton=panel.querySelector('#saveProfile');
+    const validationEl=panel.querySelector('#profileValidationMessage');
+    const emailInput=panel.querySelector('#agentEmail');
+    adjustEmailInputFont(emailInput);
+    if(emailInput){
+      const refitEmail = () => requestAnimationFrame(()=>adjustEmailInputFont(emailInput));
+      ['input','change','keyup','paste','focus','blur'].forEach(evt=>emailInput.addEventListener(evt, refitEmail));
+      setTimeout(()=>adjustEmailInputFont(emailInput), 0);
+      setTimeout(()=>adjustEmailInputFont(emailInput), 120);
+      setTimeout(()=>adjustEmailInputFont(emailInput), 400);
+    }
+
+    const requiredInputs=[
+      panel.querySelector('#agentName'),
+      emailInput,
+      panel.querySelector('#agentDobDay'),
+      panel.querySelector('#agentDobMonth'),
+      panel.querySelector('#agentDobYear'),
+      panel.querySelector('#prizeDraw')
+    ];
+
+    function currentProfileDraft(){
+      return {
+        agentName: panel.querySelector('#agentName').value.trim(),
+        email: emailInput ? emailInput.value.trim() : p.profile.email,
+        dob:{
+          day: panel.querySelector('#agentDobDay').value.trim(),
+          month: panel.querySelector('#agentDobMonth').value.trim(),
+          year: panel.querySelector('#agentDobYear').value.trim()
+        },
+        prizeDraw: panel.querySelector('#prizeDraw').checked || !!p.profile.prizeDraw,
+        updates: panel.querySelector('#updates').checked
+      };
+    }
+
+    function profileValidationMessage(draft){
+      if(!draft.agentName) return 'ENTER AGENT NAME';
+      if(containsBlockedAgentName(draft.agentName)) return 'AGENT NAME NOT PERMITTED';
+      if(!validEmail(draft.email)) return 'ENTER VALID EMAIL ADDRESS';
+      if(!validDob(draft.dob.day, draft.dob.month, draft.dob.year)) return 'ENTER VALID DATE OF BIRTH';
+      if(!draft.prizeDraw) return 'PRIZE DRAW CONSENT REQUIRED TO CONTINUE';
+      return '';
+    }
+
+    function updateProfileLockState(){
+      const message=profileValidationMessage(currentProfileDraft());
+      validationEl.textContent = message || (isOnboarding ? 'PROFILE READY' : '');
+      saveButton.disabled = !!message;
+      saveButton.classList.toggle('is-disabled', saveButton.disabled);
+    }
+
+    requiredInputs.forEach(input=>{
+      if(!input) return;
+      input.addEventListener('input', updateProfileLockState);
+      input.addEventListener('change', updateProfileLockState);
+    });
+    updateProfileLockState();
+
+    saveButton.addEventListener('click', async ()=>{
+      const draft=currentProfileDraft();
+      const validation=profileValidationMessage(draft);
+      if(validation){
+        validationEl.textContent=validation;
+        profilePopup(validation);
+        return;
+      }
+
+      const pr=loadProgress();
+      ensureAgentProfileId(pr.profile);
+      pr.profile.agentName=draft.agentName;
+      if(isOnboarding || !pr.profile.email) pr.profile.email=draft.email;
+      pr.profile.dob={
+        day:String(Number(draft.dob.day)).padStart(2,'0'),
+        month:String(Number(draft.dob.month)).padStart(2,'0'),
+        year:String(Number(draft.dob.year)),
+        iso:`${String(Number(draft.dob.year))}-${String(Number(draft.dob.month)).padStart(2,'0')}-${String(Number(draft.dob.day)).padStart(2,'0')}`
+      };
+      pr.profile.prizeDraw = pr.profile.prizeDraw || draft.prizeDraw;
+      pr.profile.updates=draft.updates;
+      pr.profile.completed=true;
+      pr.profile.completedAt=pr.profile.completedAt || new Date().toISOString();
+      saveProgress(pr);
+      await saveAgentProfileToFirebaseIfAvailable(pr.profile);
+
+      if(isOnboarding){
+        renderPage('home');
+        startHomeTransmissionSequence('mission-brief');
+      }else{
+        Object.assign(p.profile, pr.profile);
+        editMode = false;
+        renderView();
+        profilePopup('PROFILE SAVED');
+      }
+    });
+
+    const cancelBtn=panel.querySelector('#cancelEditProfile');
+    if(cancelBtn) cancelBtn.addEventListener('click',()=>{ editMode=false; renderView(); });
+    const logoutBtn=panel.querySelector('#logoutProfile');
+    if(logoutBtn) logoutBtn.addEventListener('click', logoutAgentProfile);
+
+    panel.querySelectorAll('input').forEach(input=>{
+      input.addEventListener('focus',()=>{ profileInputFocused=true; scaleStage(); });
+      input.addEventListener('blur',()=>{ profileInputFocused=false; setTimeout(scaleStage, 120); });
+    });
+  }
+
+  renderView();
 }
 function escapeAttr(s){ return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function addImage(stage,src,x,y,w,h,z){ const d=document.createElement('div'); d.className='layer image'; Object.assign(d.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px',zIndex:z}); const img=document.createElement('img'); img.src=versionedAsset(src); d.appendChild(img); if(String(src).includes('rb-logo')){ d.classList.add('clickable'); d.addEventListener('click',()=>window.open(ROLL_BRITANNIA_URL,'_blank','noopener')); } stage.appendChild(d); return d; }

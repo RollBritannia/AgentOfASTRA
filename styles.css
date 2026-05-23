@@ -1583,7 +1583,7 @@ video{
 }
 
 /* ASTRA v28: strict page preload under LOADING
-   Only the shell background, back button and Roll Britannia logo show during loading.
+   Only the shell background, back button, Roll Britannia logo, and blank header arrow panels show during loading.
    Everything else stays hidden until images/video/fonts for the page have settled. */
 .stage.ui-loading .layer:not(.critical-ui-layer),
 .stage.ui-loading .space-background-layer,
@@ -1603,21 +1603,545 @@ video{
   z-index:999999!important;
 }
 
-/* ASTRA v29: camera feed must not show the space MOV over/through it */
-.page-anomalyDetail .space-background-layer{
-  display:none!important;
+/* ASTRA v30: map text clarity + scanner status position */
+.map-kicker,
+.map-title,
+.map-summary,
+.map-thumb span,
+.map-intel-label,
+.map-intel-title,
+.map-intel-body,
+.map-zone-hotspot span{
+  text-shadow:none!important;
 }
-.camera-feed-layer{
-  opacity:1!important;
-  background:#000!important;
-  overflow:hidden!important;
+.map-thumb span{
+  filter:none!important;
 }
-.camera-feed-layer video,
-#scannerVideo{
+.scanner-loading-status,
+.scanner-data-found-status{
+  top:468px!important;
+  transform:translateY(-8px)!important;
+}
+
+/* ASTRA v31: incoming transmission popup fit/position */
+.popup-message.incoming-transmission-popup{
+  top:24%!important;
+  width:520px!important;
+  min-width:0!important;
+  max-width:520px!important;
+  padding:18px 22px!important;
+  font-size:24px!important;
+  line-height:1.05!important;
+  letter-spacing:.08em!important;
+  border-radius:12px!important;
+  text-align:center!important;
+}
+@media (max-width:520px){
+  .popup-message.incoming-transmission-popup{
+    width:260px!important;
+    max-width:260px!important;
+    padding:13px 14px!important;
+    font-size:16px!important;
+    top:24%!important;
+  }
+}
+
+/* ASTRA v32: smaller incoming transmission popup */
+.popup-message.incoming-transmission-popup{
+  top:22%!important;
+  width:380px!important;
+  min-width:0!important;
+  max-width:380px!important;
+  padding:14px 16px!important;
+  font-size:20px!important;
+  line-height:1.02!important;
+  letter-spacing:.075em!important;
+  border-radius:10px!important;
+  text-align:center!important;
+  white-space:normal!important;
+}
+@media (max-width:520px){
+  .popup-message.incoming-transmission-popup{
+    width:210px!important;
+    max-width:210px!important;
+    padding:10px 10px!important;
+    font-size:13px!important;
+    top:22%!important;
+  }
+}
+
+/* ASTRA v35: transmission popup position, read-state refresh and discovered pin colour */
+.popup-message.incoming-transmission-popup{
+  top:29%!important;
+  width:340px!important;
+  min-width:0!important;
+  max-width:340px!important;
+  padding:13px 15px!important;
+  font-size:19px!important;
+  line-height:1.02!important;
+  letter-spacing:.075em!important;
+  border-radius:10px!important;
+}
+@media (max-width:520px){
+  .popup-message.incoming-transmission-popup{
+    width:190px!important;
+    max-width:190px!important;
+    padding:9px 10px!important;
+    font-size:12px!important;
+    top:29%!important;
+  }
+}
+.map-pin.is-logged{
+  background:radial-gradient(circle,
+    rgba(255,255,255,.98) 0 7%,
+    rgba(44,255,106,1) 13% 28%,
+    rgba(44,255,106,.74) 35%,
+    rgba(44,255,106,.20) 45%,
+    rgba(46,220,255,.28) 60%,
+    rgba(46,220,255,0) 78%)!important;
+  box-shadow:
+    0 0 14px rgba(44,255,106,.98),
+    0 0 31px rgba(44,255,106,.55),
+    0 0 58px rgba(46,220,255,.28)!important;
+}
+.map-pin.is-logged::after{
+  background:radial-gradient(circle,
+    rgba(255,255,255,0) 34%,
+    rgba(46,220,255,.34) 49%,
+    rgba(46,220,255,.11) 62%,
+    rgba(255,255,255,0) 75%)!important;
+  box-shadow:0 0 25px rgba(46,220,255,.25)!important;
+}
+.map-pin.is-logged.is-active{
+  box-shadow:
+    0 0 18px rgba(44,255,106,1),
+    0 0 36px rgba(44,255,106,.68),
+    0 0 68px rgba(46,220,255,.36)!important;
+}
+
+/* ASTRA v36: restore inbox click + centre scanning status in its UI box */
+.scanner-loading-status,
+.scanner-data-found-status{
+  top:493px!important;
+  transform:none!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  line-height:1!important;
+}
+
+/* ASTRA v37: onboarding profile gate + manual inbox read behaviour */
+.profile-panel-onboarding{
+  top:285px!important;
+  min-height:1120px!important;
+}
+.profile-onboarding-copy{
+  margin:0 0 24px;
+  padding:16px 18px;
+  border:1px solid rgba(44,255,106,.48);
+  border-radius:10px;
+  color:#2cff6a;
+  font-family:var(--astra-font)!important;
+  font-size:25px;
+  line-height:1.28;
+  letter-spacing:.095em;
+  text-align:center;
+  background:rgba(0,18,24,.46);
+  box-shadow:inset 0 0 18px rgba(44,255,106,.10);
+}
+.profile-dob-block{
+  margin:18px 0 20px;
+}
+.profile-dob-label{
+  color:#2cff6a;
+  font-size:24px;
+  line-height:1.1;
+  letter-spacing:.095em;
+}
+.profile-dob-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1.2fr;
+  gap:12px;
+  margin-top:10px;
+}
+.profile-dob-grid label{
+  margin:0!important;
+  font-size:17px!important;
+  letter-spacing:.08em!important;
+}
+.profile-dob-grid input{
   width:100%!important;
-  height:100%!important;
-  object-fit:cover!important;
+  height:56px!important;
+  margin-top:8px!important;
+  font-size:24px!important;
+  text-align:center!important;
+}
+.profile-validation-message{
+  min-height:30px;
+  margin-top:12px;
+  color:#ff6b6b;
+  font-family:var(--astra-font)!important;
+  font-size:21px;
+  line-height:1.12;
+  letter-spacing:.08em;
+  text-align:center;
+}
+.profile-validation-message:empty{display:none;}
+.profile-panel button.is-disabled{
+  opacity:.42!important;
+  cursor:not-allowed!important;
+  filter:grayscale(.25);
+}
+.inbox-message-row.is-active{
+  filter:drop-shadow(0 0 10px rgba(46,220,255,.48));
+}
+.inbox-active-header:empty,
+.active-message-scroll:empty{
+  visibility:hidden!important;
+}
+
+/* ASTRA v38: inbox starts blank and message opens in place */
+.inbox-message-row.is-active{
+  filter:drop-shadow(0 0 10px rgba(46,220,255,.5));
+}
+.inbox-active-header:empty,
+.active-message-scroll:empty{
+  visibility:hidden!important;
+}
+
+/* ASTRA v39: agent profile account lock, moderation, and popup bounds */
+.popup-message{
+  width:min(680px,64vw)!important;
+  min-width:0!important;
+  max-width:680px!important;
+  padding:20px 24px!important;
+  font-size:25px!important;
+  line-height:1.14!important;
+  white-space:normal!important;
+}
+.popup-message.incoming-transmission-popup{
+  width:340px!important;
+  max-width:340px!important;
+}
+.profile-readout{
+  margin:12px 0 24px;
+  padding:20px;
+  border:1px solid rgba(46,220,255,.34);
+  border-radius:12px;
+  background:rgba(0,12,18,.42);
+}
+.profile-readout-label{
+  color:#2edcff;
+  font-size:20px;
+  line-height:1.1;
+  letter-spacing:.10em;
+  margin-top:15px;
+}
+.profile-readout-label:first-child{margin-top:0;}
+.profile-readout-value{
+  color:#2cff6a;
+  font-size:30px;
+  line-height:1.15;
+  letter-spacing:.075em;
+  word-break:break-word;
+}
+.profile-email-value{
+  font-size:24px;
+  letter-spacing:.045em;
+}
+.profile-locked-note{
+  margin:-8px 0 12px;
+  color:#2edcff;
+  font-size:16px;
+  line-height:1.25;
+  letter-spacing:.07em;
+}
+.profile-button-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  justify-content:center;
+  margin-top:28px;
+}
+.profile-button-row button{
+  margin:0!important;
+}
+.profile-logout-button{
+  border-color:#ff6b6b!important;
+  color:#ff6b6b!important;
+}
+.locked-check{
+  opacity:.58;
+}
+.locked-check input{
+  filter:grayscale(.7);
+}
+.profile-panel input[disabled],
+.profile-panel input[readonly]{
+  opacity:.72;
+  cursor:not-allowed;
+  background:#03080c!important;
+}
+.profile-panel input[type=email]{
+  text-overflow:clip!important;
+}
+.profile-panel button.is-disabled{
+  opacity:.42!important;
+  cursor:not-allowed!important;
+  filter:grayscale(.25);
+}
+
+/* ASTRA v40: first-run profile gate position + non-clickable header assets */
+.profile-panel-onboarding{
+  top:390px!important;
+}
+.page-profile .profile-panel-onboarding ~ *,
+.page-profile .profile-panel-onboarding{
+  pointer-events:auto;
+}
+.profile-header-disabled{
+  pointer-events:none!important;
+  opacity:.28!important;
+  cursor:default!important;
+  filter:grayscale(.25) drop-shadow(0 0 4px rgba(46,220,255,.18))!important;
+}
+.profile-panel-onboarding input,
+.profile-panel-onboarding button,
+.profile-panel-onboarding label{
+  pointer-events:auto!important;
+}
+
+/* ASTRA v41: global popup width hard cap
+   Popups must never be wider than the Agent Profile HUD box. */
+.popup-message,
+.popup-message.incoming-transmission-popup{
+  width:620px!important;
+  min-width:0!important;
+  max-width:620px!important;
+  box-sizing:border-box!important;
+  padding:18px 22px!important;
+  white-space:normal!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+  text-align:center!important;
+}
+@media (max-width:720px){
+  .popup-message,
+  .popup-message.incoming-transmission-popup{
+    width:76vw!important;
+    max-width:76vw!important;
+    padding:14px 16px!important;
+    font-size:18px!important;
+  }
+}
+
+/* ASTRA v42: email fit + PG/universal profile name filter support */
+.profile-panel input[type=email],
+.profile-email-value{
+  white-space:nowrap!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+}
+.profile-email-value{
+  display:block!important;
+  max-width:100%!important;
+  line-height:1.08!important;
+  letter-spacing:.025em!important;
+}
+
+/* ASTRA v44: live email font shrink override */
+.profile-panel input[type=email],
+.profile-panel input#agentEmail,
+.profile-email-value{
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+  letter-spacing:.01em!important;
+  max-width:100%!important;
+}
+.profile-panel input[type=email],
+.profile-panel input#agentEmail{
+  padding-left:10px!important;
+  padding-right:10px!important;
+}
+
+/* ASTRA v45: stage-bound popups, never wider than HUD/profile panel */
+.popup-message,
+.popup-message.incoming-transmission-popup{
+  position:absolute!important;
+  transform:none!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  padding:18px 22px!important;
+  white-space:normal!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+  text-align:center!important;
+  border-radius:14px!important;
+  pointer-events:none!important;
+}
+.popup-message{
+  width:620px!important;
+  max-width:620px!important;
+  font-size:25px!important;
+  line-height:1.14!important;
+}
+.popup-message.incoming-transmission-popup{
+  width:420px!important;
+  max-width:420px!important;
+  font-size:20px!important;
+  line-height:1.05!important;
+}
+
+/* ASTRA v46: popups exactly match Agent Profile panel width/location */
+.popup-message,
+.popup-message.incoming-transmission-popup{
+  position:absolute!important;
+  left:170px!important;
+  width:740px!important;
+  min-width:0!important;
+  max-width:740px!important;
+  transform:none!important;
+  box-sizing:border-box!important;
+  padding:18px 22px!important;
+  white-space:normal!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+  text-align:center!important;
+  border-radius:14px!important;
+  pointer-events:none!important;
+}
+.popup-message{
+  top:810px!important;
+  font-size:25px!important;
+  line-height:1.14!important;
+}
+.popup-message.incoming-transmission-popup{
+  top:560px!important;
+  font-size:21px!important;
+  line-height:1.08!important;
+}
+
+/* ASTRA v47: larger NEW TRANSMISSION + inbox content spacing */
+.popup-message.incoming-transmission-popup{
+  width:740px!important;
+  max-width:740px!important;
+  left:170px!important;
+  font-size:54px!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+  padding:18px 22px!important;
+  letter-spacing:.055em!important;
+}
+.active-message-scroll{
+  top:583px!important;
+  height:816px!important;
+}
+
+/* ASTRA v48: email message body uses ASTRA font with improved mobile legibility */
+.active-message-scroll,
+.active-message-scroll *,
+#activeMessageBody,
+#activeMessageBody *{
+  font-family:var(--astra-font)!important;
+  font-size:31px!important;
+  line-height:1.28!important;
+  letter-spacing:.065em!important;
+  word-spacing:.16em!important;
+  text-transform:none!important;
+  text-shadow:none!important;
+}
+.active-message-scroll{
+  padding-right:18px!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+}
+.inbox-active-header{
+  font-family:var(--astra-font)!important;
+  letter-spacing:.075em!important;
+  word-spacing:.12em!important;
+  line-height:1.14!important;
+  text-shadow:none!important;
+}
+
+/* ASTRA v50: only unresolved anomaly placeholder has subtle movement */
+@keyframes astraUnknownAnomalyDrift{
+  0%{transform:translate3d(0,0,0) rotate(0deg);filter:drop-shadow(0 0 7px rgba(46,220,255,.24));}
+  33%{transform:translate3d(3px,-5px,0) rotate(.7deg);filter:drop-shadow(0 0 15px rgba(46,220,255,.38));}
+  66%{transform:translate3d(-4px,3px,0) rotate(-.5deg);filter:drop-shadow(0 0 10px rgba(44,255,106,.22));}
+  100%{transform:translate3d(0,0,0) rotate(0deg);filter:drop-shadow(0 0 7px rgba(46,220,255,.24));}
+}
+.unknown-anomaly-placeholder-motion img{
+  animation:astraUnknownAnomalyDrift 3.8s ease-in-out infinite!important;
+  transform-origin:center center!important;
+}
+
+/* ASTRA v52: data log text fit, map intel fit, invisible overview hotspots */
+.page-dataLog .layer.text{
+  padding-top:4px!important;
+  padding-bottom:4px!important;
+}
+.map-intel-panel{
+  min-height:275px!important;
+  padding-bottom:20px!important;
+}
+.map-intel-body{
+  font-size:20px!important;
+  line-height:1.14!important;
+  letter-spacing:.035em!important;
+  white-space:pre-wrap!important;
+}
+.map-summary{
+  font-size:20px!important;
+  line-height:1.08!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+}
+.map-zone-hotspot{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+.map-zone-hotspot::before,
+.map-zone-hotspot::after{
+  display:none!important;
+  content:none!important;
+}
+.map-zone-hotspot span{
   display:block!important;
   opacity:1!important;
-  background:#000!important;
+}
+
+/* ASTRA v53: injected header panel assets preserve their aspect ratio */
+.layer.image[data-layer-id="astra_header_panel_left"] img,
+.layer.image[data-layer-id="astra_header_panel_right"] img,
+.layer.image[data-layer-id="img_1778813183493_26"] img,
+.layer.image img[alt*="RB"],
+.layer.image img[alt*="Logo"]{
+  object-fit:contain!important;
+}
+
+/* ASTRA v56: blank arrow panel under back button must not receive back-button glow */
+.layer.image[data-layer-id="astra_header_panel_left"],
+.layer.image[data-layer-id="astra_header_panel_left"] img{
+  filter:none!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+.layer.image[data-layer-id="astra_header_panel_left"].back-button-glow{
+  filter:none!important;
+  box-shadow:none!important;
+}
+
+/* ASTRA v58: blank header panels are critical UI shell assets */
+.stage.ui-loading .layer[data-layer-id="astra_header_panel_left"],
+.stage.ui-loading .layer[data-layer-id="astra_header_panel_right"]{
+  visibility:visible!important;
 }

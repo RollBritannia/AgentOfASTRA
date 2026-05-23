@@ -12,7 +12,7 @@ window.ASTRA_MAP_ZONES_CONFIG = [
     "thumbBg": "rgba(46,220,255,.16)",
     "thumbBorder": "rgba(46,220,255,.62)",
     "thumbGlow": "rgba(46,220,255,.22)",
-    "summary": "ASTRA terrain trace of the active UK.G.E. zones and central piazza reference.",
+    "summary": "ASTRA terrain trace of the active U.K.G.E. zones and central piazza reference.",
     "hotspots": [
       {
         "target": "zone-2",
@@ -53,15 +53,15 @@ window.ASTRA_MAP_ZONES_CONFIG = [
         "zone": "ZONE 2",
         "x": 22.2,
         "y": 39.95,
-        "coordinates": "ASTRA COORDINATES: Z2-984",
-        "standRef": "ASTRA TEMP HQ"
+        "coordinates": "ASTRA COORDINATES: Z2-894",
+        "standRef": "ASTRA TEMP HQ\nROLL BRITANNIA"
       },
       {
         "anomalyId": "magenta-fungal-bloom",
         "zone": "ZONE 2",
         "x": 37.13,
         "y": 57.1,
-        "coordinates": "ASTRA COORDINATES: Z2 / GRID B-02",
+        "coordinates": "ASTRA COORDINATES: Z2-???",
         "standRef": "UKGE REF: ZONE 2-536"
       },
       {
@@ -69,7 +69,7 @@ window.ASTRA_MAP_ZONES_CONFIG = [
         "zone": "ZONE 3A",
         "x": 58.49,
         "y": 23.3,
-        "coordinates": "ASTRA COORDINATES: Z3A / GRID C-03",
+        "coordinates": "ASTRA COORDINATES: Z3A-???",
         "standRef": "UKGE REF: ZONE 3A-344"
       },
       {
@@ -77,7 +77,7 @@ window.ASTRA_MAP_ZONES_CONFIG = [
         "zone": "ZONE 3",
         "x": 38.98,
         "y": 21.5,
-        "coordinates": "ASTRA COORDINATES: Z3 / GRID D-04",
+        "coordinates": "ASTRA COORDINATES: Z3-???",
         "standRef": "UKGE REF: ZONE 3-626"
       },
       {
@@ -85,7 +85,7 @@ window.ASTRA_MAP_ZONES_CONFIG = [
         "zone": "ZONE 4",
         "x": 77.76,
         "y": 60.74,
-        "coordinates": "ASTRA COORDINATES: Z4 / GRID E-05",
+        "coordinates": "ASTRA COORDINATES: Z4-???",
         "standRef": "UKGE REF: ZONE 4-474"
       },
       {
@@ -94,12 +94,12 @@ window.ASTRA_MAP_ZONES_CONFIG = [
         "x": 64.69,
         "y": 43.24,
         "coordinates": "ASTRA COORDINATES: Z4-234",
-        "standRef": "MANDO METALSMITH - ANOMALY LOCATED"
+        "standRef": "MANDO METALSMITH"
       }
     ],
     "kicker": "ASTRA CARTOGRAPHY",
     "defaultIntelTitle": "ZONE SIGNALS",
-    "defaultIntelBody": "Locations are approximated from Pax Astra Scans\nTap Anomaly for more accurate co-ordinates ",
+    "defaultIntelBody": "Locations are approximated from Pax Astra scans\nTap Anomaly for more accurate co-ordinates ",
     "mapLayers": [
       {
         "id": "overview-background",
@@ -148,7 +148,7 @@ window.ASTRA_MAP_ZONES_CONFIG = [
         "x": 33.08,
         "y": 14.24,
         "coordinates": "ASTRA COORDINATES: Z2-894",
-        "standRef": "ASTRA TEMP HQ"
+        "standRef": "ASTRA TEMP HQ\nROLL BRITANNIA"
       },
       {
         "anomalyId": "magenta-fungal-bloom",
@@ -161,7 +161,7 @@ window.ASTRA_MAP_ZONES_CONFIG = [
     ],
     "kicker": "ASTRA CARTOGRAPHY",
     "defaultIntelTitle": "ZONE 2 SIGNALS",
-    "defaultIntelBody": "Locations are approximated from Pax Astra Scans\nTap Anomaly for more accurate co-ordinates ",
+    "defaultIntelBody": "Locations are approximated from Pax Astra scans\nTap Anomaly for more accurate co-ordinates ",
     "mapLayers": [
       {
         "id": "zone-2-background",
@@ -215,7 +215,7 @@ window.ASTRA_MAP_ZONES_CONFIG = [
     ],
     "kicker": "ASTRA CARTOGRAPHY",
     "defaultIntelTitle": "ZONE 3 SIGNALS",
-    "defaultIntelBody": "Locations are approximated from Pax Astra Scans\nTap Anomaly for more accurate co-ordinates ",
+    "defaultIntelBody": "Locations are approximated from Pax Astra scans\nTap Anomaly for more accurate co-ordinates ",
     "mapLayers": [
       {
         "id": "zone-3-background",
@@ -263,13 +263,13 @@ window.ASTRA_MAP_ZONES_CONFIG = [
         "zone": "ZONE 3A",
         "x": 53.55,
         "y": 41.78,
-        "coordinates": "ASTRA COORDINATES: Z3a-???",
+        "coordinates": "ASTRA COORDINATES: Z3A-???",
         "standRef": "YOUR COMPANY NAME HERE"
       }
     ],
     "kicker": "ASTRA CARTOGRAPHY",
     "defaultIntelTitle": "ZONE 3A SIGNALS",
-    "defaultIntelBody": "Locations are approximated from Pax Astra Scans\nTap Anomaly for more accurate co-ordinates ",
+    "defaultIntelBody": "Locations are approximated from Pax Astra scans\nTap Anomaly for more accurate co-ordinates ",
     "mapLayers": [
       {
         "id": "zone-3a-background",
@@ -331,7 +331,7 @@ window.ASTRA_MAP_ZONES_CONFIG = [
     ],
     "kicker": "ASTRA CARTOGRAPHY",
     "defaultIntelTitle": "ZONE 4 SIGNALS",
-    "defaultIntelBody": "Locations are approximated from Pax Astra Scans\nTap Anomaly for more accurate co-ordinates ",
+    "defaultIntelBody": "Locations are approximated from Pax Astra scans\nTap Anomaly for more accurate co-ordinates ",
     "mapLayers": [
       {
         "id": "zone-4-background",
@@ -401,10 +401,10 @@ window.ASTRA_MAP_UI_LAYOUT_CONFIG = {
     "x": 0,
     "y": 1100,
     "width": 768,
-    "height": 255
+    "height": 275
   },
   "text": {
-    "intelLabel": "SIGNAL INTEL",
+    "intelLabel": "PAX ASTRA INTEL",
     "defaultKicker": "ASTRA CARTOGRAPHY"
   },
   "loader": {
